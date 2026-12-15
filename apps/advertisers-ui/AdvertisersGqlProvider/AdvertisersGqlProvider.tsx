@@ -13,7 +13,7 @@ const httpLink = new HttpLink({
 })
 
 export const client = new ApolloClient({
-  // advertiserMockLink injects the demo advertiser (The Londoner Hotel) into list/option/by-id results.
+  // advertiserMockLink injects the demo advertiser (Millennium Hotels and Resorts) into list/option/by-id results.
   link: from([meLink, advertiserMockLink, offlineLink, httpLink]),
   cache: new InMemoryCache(),
 })

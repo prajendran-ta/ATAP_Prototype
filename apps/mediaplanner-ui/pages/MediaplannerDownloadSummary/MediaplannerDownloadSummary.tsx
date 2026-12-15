@@ -92,12 +92,12 @@ const STRATEGY_GROUPS: StrategyGroup[] = [
           'Maximize direct bookings and enhance visibility by leveraging metasearch engines to capture high-intent travelers actively searching for hotel options on the booking stage of the user journey.',
       },
       {
-        mediaType: 'Display - Remarketing (DRM)',
+        mediaType: 'Display - Retargeting (DRM)',
         strategy:
           'Serve banner ads to site visitors who have previously visited your site but left the site without making a reservation.',
       },
       {
-        mediaType: 'Social Remarketing (FB/IG Ads)',
+        mediaType: 'Social Retargeting (FB/IG Ads)',
         strategy:
           'Serve Social Media Ads to website visitors who have previously visited your site but left without making a reservation.',
       },
@@ -129,7 +129,7 @@ const STRATEGY_GROUPS: StrategyGroup[] = [
         strategy: 'Investment in upper funnel google display to attract new clients to the site.',
       },
       {
-        mediaType: 'TikTok - Prospecting & Remarketing',
+        mediaType: 'TikTok - Prospecting & Retargeting',
         strategy: 'Drive awareness, consideration and conversions among custom and lookalike audiences.',
       },
       {
@@ -138,8 +138,8 @@ const STRATEGY_GROUPS: StrategyGroup[] = [
           "Goal-based campaign which allows Amadeus to access all Google Ads inventory from a single campaign. Designed to complement your keyword-based Search campaigns to help you find more converting customers across all of Google's channels such as YouTube, Display, Search, Discover, Gmail, and Maps.",
       },
       {
-        mediaType: 'Amadeus DSP - Prospecting & Remarketing',
-        strategy: 'Programmatic prospecting and remarketing across premium inventory.',
+        mediaType: 'Amadeus DSP - Prospecting & Retargeting',
+        strategy: 'Programmatic prospecting and retargeting across premium inventory.',
       },
       {
         mediaType: 'New Channel Testing',

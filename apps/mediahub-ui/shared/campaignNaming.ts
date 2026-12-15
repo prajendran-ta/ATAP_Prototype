@@ -1,6 +1,6 @@
 /**
  * Campaign naming convention: Channel_Tactic_OriginMarket_DestinationMarket_Language,
- * e.g. `PaidSearch_Brand_FR_GB_French` (paid search, brand, travellers from France, hotel in Great Britain, French ads).
+ * e.g. `PaidSearch_Brand_GB_SG_English` (paid search, brand, travellers from the UK, hotel in Singapore, English ads).
  *
  * - Channel: PaidSearch, Display, Video, YouTube, Metasearch or Social.
  * - Tactic depends on the channel: Brand / Generic for PaidSearch; Prospecting / Retargeting (and similar) for the others.
@@ -105,18 +105,20 @@ export const tacticForChannel = (channel: CampaignChannel, subType: string): str
   return 'Prospecting'
 }
 
-type AdvertiserMarkets = { destination: string; origins: string[] }
+/** `primaryOrigin`: the market a brief targets with every creative language (e.g. UK travellers, English or French ads). */
+type AdvertiserMarkets = { destination: string; origins: string[]; primaryOrigin?: string }
 
-// The Londoner's campaigns target France first (see campaignFlowProfiles.ts), then the home market and the US.
-const LONDONER_MARKETS: AdvertiserMarkets = { destination: 'GB', origins: ['FR', 'GB', 'US'] }
+// Millennium Hotels and Resorts' campaigns sell its Singapore hotels to UK travellers first (see campaignFlowProfiles.ts),
+// then France and the US.
+const LONDONER_MARKETS: AdvertiserMarkets = { destination: 'SG', origins: ['GB', 'FR', 'US'], primaryOrigin: 'GB' }
 
 /**
- * Creative languages of the Londoner campaigns created with Max, per channel (they match the campaign settings):
- * the search ads are in English and French, the HTML5 display banners in English.
+ * Creative languages of the Londoner campaigns, per channel (they match the campaign settings): all in English.
  */
 export const LONDONER_MAX_LANGUAGES: Partial<Record<CampaignChannel, string>> = {
-  PaidSearch: 'English-French',
+  PaidSearch: 'English',
   Display: 'English',
+  YouTube: 'English',
 }
 
 /**
@@ -160,7 +162,7 @@ type NameableRow = {
 
 /**
  * Convention names for campaign rows that carry a tactic label ('Paid Search'), a sub-type and a language code.
- * The language drives the origin market (French -> FR, ...). When two campaigns of one advertiser would get the
+ * The language drives the origin market (French -> FR, ...) unless the advertiser has a primary origin. When two campaigns of one advertiser would get the
  * same name (or the name is in `reserved`), the next origin market that speaks the language is used.
  */
 export const conventionNamesFor = (
@@ -180,6 +182,7 @@ export const conventionNamesFor = (
     const language = languageName(row.language)
     const markets = marketsFor(row.advertiserBid)
     const origins = [
+      ...(markets?.primaryOrigin ? [markets.primaryOrigin] : []),
       ...(markets?.origins.filter(origin => languageForMarket(origin) === language) ?? []),
       ...(ORIGINS_BY_LANGUAGE[language] ?? ['US']),
     ]

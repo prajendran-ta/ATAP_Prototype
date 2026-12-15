@@ -935,7 +935,7 @@ const BudgetDistribution: FC = () => {
       if (!product || advertiserOptions.length === 0) return undefined
 
       const offset = product.shipToOffset ?? 0
-      // Explicit Ship_To by BPID (e.g. The Londoner Hotel) wins over the index slice.
+      // Explicit Ship_To by BPID (e.g. Millennium Hotels and Resorts) wins over the index slice.
       const shipToProperties = product.shipToBpids?.length
         ? advertiserOptions.filter(option => product.shipToBpids!.includes(option.bpid))
         : advertiserOptions.slice(offset, offset + product.shipToCount)

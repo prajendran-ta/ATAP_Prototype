@@ -2,7 +2,7 @@
 
 A standalone, front-end-only copy of the ATAP / MediaHub prototype that you can edit and run on its own.
 There is **no backend and no login**: the app starts offline, signed in as a demo administrator, and shows
-built-in demo data (The Londoner Hotel and 10 other demo advertisers, OBA plans, audiences, campaign setup,
+built-in demo data (Millennium Hotels and Resorts and 10 other demo advertisers, OBA plans, audiences, campaign setup,
 the "Create campaigns with Max" flow, and the ad preview page).
 
 ## Run it
@@ -33,7 +33,8 @@ Layout (same as the original monorepo):
 - `apps/mediahub-ui` - shell, home, campaign setup, audiences, Max campaign flow, ad preview page
 - `apps/advertisers-ui`, `apps/oba-ui`, `apps/mediaplanner-ui` - the other modules
 - `packages/react-design-factory` - Design Factory components, `colors`, icons
-- `public/` - static files: `creatives/` (Londoner HTML5 banners), `Images/` (preview-page photos)
+- `public/` - static files: `creatives/` (Millennium Hotels and Resorts HTML5 banners), `Millenum/` (Millennium
+  paid search logo and images), `Images/` (preview-page photos)
 - `webpack.config.ts` - demo config (no backend proxy)
 
 ## How the "no backend / no login" mode works
@@ -51,6 +52,6 @@ Layout (same as the original monorepo):
 
 - Not available without a backend: Media Planner data, creating OBA plans, notifications and module cards on
   Home, the Max Copilot chat.
-- The Londoner HTML5 banners load Google's Enabler and GSAP from the internet, so they animate only online.
+- The Millennium Hotels and Resorts HTML5 banners load Google's Enabler and GSAP from the internet, so they animate only online.
 - `public/Images` holds press photos and another advertiser's ad screenshot. Check you may share them before
   sending this folder outside your team.

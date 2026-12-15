@@ -29,7 +29,7 @@ function persist(): void {
 }
 
 /**
- * Prototype seed: The Londoner Hotel's platform connections. AdvertiserDetails adds the
+ * Prototype seed: Millennium Hotels and Resorts' platform connections. AdvertiserDetails adds the
  * 'default-amadeus-dsp' row itself, so Amadeus DSP is intentionally NOT seeded here.
  * Idempotent: only writes when the advertiser key does not exist yet (never overwrites user edits).
  */
@@ -63,7 +63,7 @@ export function seedDemoPlatformsFor(advertiserId: string | number, bpid: string
 }
 
 /**
- * Prototype seed: The Londoner Hotel's + the demo advertisers' platform connections, keyed by their
+ * Prototype seed: Millennium Hotels and Resorts' + the demo advertisers' platform connections, keyed by their
  * synthetic ids. AdvertiserDetails adds the 'default-amadeus-dsp' row itself, so Amadeus DSP is
  * intentionally NOT seeded. Idempotent: only writes when the advertiser key does not exist yet.
  */

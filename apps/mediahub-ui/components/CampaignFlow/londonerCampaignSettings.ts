@@ -1,8 +1,8 @@
 /**
- * Settings of The Londoner Hotel's campaigns that were not created with Max (Video, Metasearch and the Bing Ads
+ * Settings of Millennium Hotels and Resorts' campaigns that were not created with Max (Video, Metasearch and the Bing Ads
  * copies of the Google Ads search campaigns), keyed by external campaign ID, for the campaign summary drawer. Each one matches its name
- * (Channel_Tactic_OriginMarket_DestinationMarket_Language): e.g. YouTube_Prospecting_FR_GB_French targets France,
- * runs French creatives and promotes the hotel in London (GB). Prototype data.
+ * (Channel_Tactic_OriginMarket_DestinationMarket_Language): e.g. YouTube_Prospecting_GB_SG_English targets
+ * the United Kingdom, runs English creatives and promotes the hotels in Singapore (SG). Prototype data.
  * The four Max campaigns (GA-LN-1001/1002, DSP-LN-2001/2002) are built in londonerCampaignSummary.ts instead.
  */
 import { LONDONER, LONDONER_NAMES } from '../../shared/londonerHotel'
@@ -12,10 +12,10 @@ import {
   type SummaryField,
 } from './londonerCampaignSummary'
 
-const SITE = 'https://www.thelondoner.com'
+const SITE = 'https://www.millenniumhotels.com'
 const FLIGHT = `${LONDONER.startDateDisplay} → ${LONDONER.endDateDisplay}`
 const landingPage = (source: string, medium: string, campaign: string) =>
-  `${SITE}/fr/?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
+  `${SITE}/?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
 
 const basicInfo = (objective: string, campaignType: string, budget: string): SummaryField[] => [
   { label: 'Media plan', value: LONDONER_NAMES.mediaPlan },
@@ -27,13 +27,13 @@ const basicInfo = (objective: string, campaignType: string, budget: string): Sum
   { label: 'Second-level split', value: 'None' },
 ]
 
-const HOTEL = 'The Londoner Hotel, Leicester Square, London (GB)'
+const HOTEL = 'Millennium Hotels and Resorts — Singapore hotels (SG)'
 
-// ---- Video (DV360 / YouTube): France -> London, French creatives -------------------------------------------
+// ---- Video (DV360 / YouTube): United Kingdom -> Singapore, English creatives -------------------------------------------
 
-// The video creative, hosted on YouTube: The Londoner's brand film (The Londoner Hotel channel).
+// The video creative, hosted on YouTube: Millennium Hotels and Resorts' brand film (Millennium Hotels and Resorts channel).
 const BRAND_FILM = {
-  name: 'The Londoner Brand Film',
+  name: 'Millennium Hotels and Resorts Brand Film',
   youtubeId: 'U3aN51bXUl8',
   length: '2:09',
   format: '16:9',
@@ -41,7 +41,7 @@ const BRAND_FILM = {
 
 const VIDEO_FIELDS = (format: string, campaign: string): SummaryField[] => [
   { label: 'Ad format', value: format },
-  { label: 'Call to action', value: 'Réserver' },
+  { label: 'Call to action', value: 'Book now' },
   { label: 'Companion banner', value: 'Auto-generated from channel assets' },
   { label: 'Destination / landing page', value: landingPage('youtube', 'video', campaign) },
   { label: 'Tracking parameters', value: 'Floodlight activity; YouTube view-through conversions; UTM parameters' },
@@ -60,30 +60,35 @@ const videoProspecting: CampaignSettingsSummary = {
     { label: 'Frequency cap', value: '3 impressions per user per week' },
   ],
   targeting: [
-    { label: 'Locations', value: 'France' },
+    { label: 'Locations', value: 'United Kingdom' },
     {
       label: 'Audiences',
-      value: 'In-market: Hotels & accommodation; custom intent: London city break; affinity: Luxury travellers',
+      value:
+        'UK travellers to Singapore; in-market: Hotels in Singapore; custom intent: Singapore city break & stopover; affinity: Luxury travellers',
     },
-    { label: 'Audience strategy', value: 'Prospecting: new travellers in France considering a stay in London' },
-    { label: 'Creative languages', value: 'French' },
+    { label: 'Audience strategy', value: 'Prospecting: new travellers in the UK considering a stay in Singapore' },
+    { label: 'Creative languages', value: 'English' },
     { label: 'Placements', value: 'YouTube in-stream; YouTube Shorts; Google video partners' },
     { label: 'Devices', value: 'All devices, including connected TV' },
     { label: 'Brand safety', value: 'Standard inventory; sensitive categories excluded' },
   ],
   creatives: {
-    fields: VIDEO_FIELDS('Skippable in-stream video ad', 'youtube_prospecting_fr_gb'),
+    fields: VIDEO_FIELDS('Skippable in-stream video ad', 'youtube_prospecting_gb_sg'),
     copy: [
-      { field: 'Headline', english: '', french: 'Votre séjour de luxe au cœur de Londres' },
+      {
+        field: 'Headline',
+        english: 'Your luxury stay in the heart of Singapore',
+        french: '',
+      },
       {
         field: 'Long headline',
-        english: '',
-        french: 'The Londoner : hôtel 5 étoiles à Leicester Square, au cœur du West End',
+        english: 'Millennium Hotels and Resorts: stay on Orchard Road, at Marina Bay or in the city centre',
+        french: '',
       },
       {
         field: 'Description',
-        english: '',
-        french: 'Spa, piscine, rooftop et dîner-théâtre. Réservez en direct au meilleur tarif.',
+        english: 'Pools, dining and MyMillennium member rates. Book direct for the best rate.',
+        french: '',
       },
     ],
     videos: [BRAND_FILM],
@@ -104,46 +109,46 @@ const youtubeRetargeting: CampaignSettingsSummary = {
     { label: 'Lookback window', value: '30 days' },
   ],
   targeting: [
-    { label: 'Locations', value: 'France' },
+    { label: 'Locations', value: 'United Kingdom' },
     {
       label: 'Audiences',
       value:
-        'Remarketing: thelondoner.com visitors (30 days), booking-engine abandoners (14 days), viewers of The Londoner YouTube videos',
+        'Retargeting: Millennium website visitors 30d (UK), Millennium abandoned bookings (14 days), viewers of Millennium Hotels and Resorts YouTube videos',
     },
     { label: 'Exclusions', value: 'Guests who booked in the last 30 days' },
     {
       label: 'Audience strategy',
-      value: 'Retargeting: bring back travellers in France who visited the site or watched our videos',
+      value: 'Retargeting: bring back UK travellers who looked at our Singapore hotels or watched our videos',
     },
-    { label: 'Creative languages', value: 'French' },
+    { label: 'Creative languages', value: 'English' },
     { label: 'Placements', value: 'YouTube in-stream; YouTube Shorts; Google video partners' },
     { label: 'Devices', value: 'All devices, including connected TV' },
     { label: 'Brand safety', value: 'Standard inventory; sensitive categories excluded' },
   ],
   creatives: {
-    fields: VIDEO_FIELDS('Skippable in-stream video ad with sitelinks', 'youtube_retargeting_fr_gb'),
+    fields: VIDEO_FIELDS('Skippable in-stream video ad with sitelinks', 'youtube_retargeting_gb_sg'),
     copy: [
-      { field: 'Headline', english: '', french: 'Votre chambre à Londres vous attend' },
+      { field: 'Headline', english: 'Your room in Singapore is waiting', french: '' },
       {
         field: 'Long headline',
-        english: '',
-        french: 'Revenez à The Londoner : réservez en direct et profitez du petit-déjeuner offert',
+        english: 'Come back to Millennium Hotels and Resorts: book early with breakfast and save',
+        french: '',
       },
       {
         field: 'Description',
-        english: '',
-        french: 'Meilleur tarif garanti sur thelondoner.com. Annulation gratuite.',
+        english: 'MyMillennium member rates on millenniumhotels.com. Join for free.',
+        french: '',
       },
     ],
     videos: [BRAND_FILM],
   },
 }
 
-// ---- Metasearch: French travellers (point of sale France) booking the hotel in London ---------------------------
+// ---- Metasearch: UK travellers (point of sale United Kingdom) booking the hotels in Singapore ---------------------------
 // Metasearch ads are built by the platform from the hotel's price feed, so these campaigns have no creatives.
 
 const metasearchTargeting = (pointOfSale: string): SummaryField[] => [
-  { label: 'Locations', value: 'France (user country)' },
+  { label: 'Locations', value: 'United Kingdom (user country)' },
   { label: 'Point of sale', value: pointOfSale },
   { label: 'Hotel', value: HOTEL },
   { label: 'Devices', value: 'Desktop, mobile, tablet' },
@@ -163,7 +168,7 @@ const metasearchRevenueTracking: CampaignSettingsSummary = {
     { label: 'Bid modifiers', value: 'Length of stay 3+ nights +15%; check-in 30+ days ahead +10%; mobile −10%' },
     { label: 'Value rules / conversion value', value: 'Booking revenue net of cancellations' },
   ],
-  targeting: metasearchTargeting('Google Hotel Ads — France (google.fr, Google Maps)'),
+  targeting: metasearchTargeting('Google Hotel Ads — United Kingdom (google.co.uk, Google Maps)'),
 }
 
 const metasearchCpc: CampaignSettingsSummary = {
@@ -178,11 +183,11 @@ const metasearchCpc: CampaignSettingsSummary = {
     { label: 'Target ROAS', value: '6.0' },
     { label: 'Bid modifiers', value: 'Length of stay 3+ nights +20%; weekend check-in +10%; mobile −15%' },
   ],
-  targeting: metasearchTargeting('Trivago France (trivago.fr)'),
+  targeting: metasearchTargeting('Trivago UK (trivago.co.uk)'),
 }
 
 // ---- Bing Ads paid search: copies of the Google Ads search campaigns ---------------------------------------------
-// Same targeting, keywords and ad copy as GA-LN-1001 / GA-LN-1002 (France, English and French ads), so they carry
+// Same targeting, keywords and ad copy as GA-LN-1001 / GA-LN-1002 (United Kingdom, English ads), so they carry
 // the same names. Only the platform, budget, bidding and tracking differ.
 
 const BING_PLACEMENTS = 'Microsoft Search Network (Bing, Yahoo, AOL); syndicated search partners excluded'
@@ -215,7 +220,7 @@ const bingCopyOf = (
         { label: 'Display URL', value: displayUrl },
         {
           label: 'Destination / landing page',
-          value: `${SITE}/?utm_source=bing&utm_medium=cpc&utm_campaign=paidsearch_${tactic.toLowerCase()}_fr_gb`,
+          value: `${SITE}/?utm_source=bing&utm_medium=cpc&utm_campaign=paidsearch_${tactic.toLowerCase()}_gb_sg`,
         },
         { label: 'Tracking parameters', value: 'UET tag; auto-tagging (msclkid); UTM parameters' },
       ],
@@ -248,10 +253,10 @@ const paidSearchGeneric = bingCopyOf('Generic', '£26,000', [
 
 /** Settings by external campaign ID (the IDs shown in Campaign Setup). */
 export const LONDONER_CAMPAIGN_SETTINGS: Record<string, CampaignSettingsSummary> = {
-  'DV-LN-3001': videoProspecting, // YouTube_Prospecting_FR_GB_French
-  'DV-LN-3002': youtubeRetargeting, // YouTube_Retargeting_FR_GB_French
-  'DS-LN-4001': metasearchRevenueTracking, // Metasearch_RevenueTracking_FR_GB_French
-  'WIHP-LN-5001': metasearchCpc, // Metasearch_CPC_FR_GB_French
-  'cm-ln001': paidSearchBrand, // PaidSearch_Brand_FR_GB_English-French (Bing Ads)
-  'cm-ln002': paidSearchGeneric, // PaidSearch_Generic_FR_GB_English-French (Bing Ads)
+  'DV-LN-3001': videoProspecting, // YouTube_Prospecting_GB_SG_English
+  'DV-LN-3002': youtubeRetargeting, // YouTube_Retargeting_GB_SG_English
+  'DS-LN-4001': metasearchRevenueTracking, // Metasearch_RevenueTracking_GB_SG_English
+  'WIHP-LN-5001': metasearchCpc, // Metasearch_CPC_GB_SG_English
+  'cm-ln001': paidSearchBrand, // PaidSearch_Brand_GB_SG_English (Bing Ads)
+  'cm-ln002': paidSearchGeneric, // PaidSearch_Generic_GB_SG_English (Bing Ads)
 }

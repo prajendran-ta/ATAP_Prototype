@@ -13,7 +13,7 @@ type SignedOffAdvertiser = AdvertiserChoice & { mediaPlanName: string }
 
 /**
  * The 5 advertisers suggested first: the ones with a SIGNED-OFF media plan (closed-won, ready to create
- * campaigns for). The Londoner Hotel is always first. Ids/names come from the demo registry; when the
+ * campaigns for). Millennium Hotels and Resorts is always first. Ids/names come from the demo registry; when the
  * advertiser list returns the same BPID (e.g. a backend-owned advertiser) its real id is used instead.
  */
 const SIGNED_OFF_KEYS = ['howard', 'mulia', 'elpalace', 'trumplv']
@@ -36,7 +36,7 @@ const SIGNED_OFF_TITLE = 'Advertisers with a signed-off media plan'
 
 /**
  * First step of 'Create campaigns with Max': which advertiser are the campaigns for?
- *  - the 5 advertisers with a signed-off media plan (The Londoner Hotel first), as a radio list,
+ *  - the 5 advertisers with a signed-off media plan (Millennium Hotels and Resorts first), as a radio list,
  *  - or any advertiser from a searchable dropdown with the complete list.
  * Confirm continues into the campaign-creation flow (see confirmAdvertiserSelection). After Confirm the
  * card collapses to a read-only line, like the other inline confirmation cards.
@@ -56,7 +56,7 @@ const AdvertiserSelectCard: React.FC<{ fullWidth: boolean; actionsDisabled: bool
       name: advertiser.advertiserName,
       bpid: String(advertiser.bpid).toUpperCase(),
     }))
-    // Alphabetical, with The Londoner Hotel (the followed demo advertiser) always at the top.
+    // Alphabetical, with Millennium Hotels and Resorts (the followed demo advertiser) always at the top.
     const sorted = rows.sort((a, b) => a.name.localeCompare(b.name))
     return londonerFirst(sorted, a => a.bpid === LONDONER.bpid)
   }, [data])

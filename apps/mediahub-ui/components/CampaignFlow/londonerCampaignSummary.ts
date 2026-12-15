@@ -4,7 +4,7 @@ import { formatDisplayDate, languageTabsFor, normalizePlatforms, resolveMediaPla
 import type { MaxCampaignRef } from './londonerMaxCampaigns'
 
 /**
- * Settings of a campaign created by 'Create campaigns with Max' for The Londoner Hotel, derived from the SAME
+ * Settings of a campaign created by 'Create campaigns with Max' for Millennium Hotels and Resorts, derived from the SAME
  * Londoner flow data the creation steps use (buildAdvertiserFlowData), so the drawer in Campaign Setup always
  * shows what Max configured. Split like the campaign creation canvas: Basic info, Budget strategy,
  * Targeting, Keywords (paid search only) and Creatives.
@@ -28,7 +28,7 @@ export type CampaignSettingsSummary = {
   /** Absent for campaigns without creatives (metasearch). */
   creatives?: {
     fields: SummaryField[]
-    /** Search ads: headline / description in English and French. */
+    /** Search ads: headline / description in English (and French when the campaign has French copy). */
     copy?: CopyRow[]
     sitelinks?: SitelinkRow[]
     /** Display: the HTML5 banners. */
@@ -44,31 +44,27 @@ const AMOUNT = (raw: string) => (raw.trim() ? `Â£${Number(raw).toFixed(2)}` : 'â
 
 // Keywords of the Google Ads Brand campaign (GA-LN-1001), with the match type of each row.
 const LONDONER_BRAND_KEYWORDS: KeywordRow[] = [
-  { keyword: 'hotel londoner leicester square', matchType: 'Broad' },
-  { keyword: 'hotel londoner london', matchType: 'Broad' },
-  { keyword: 'hotel londoner londres', matchType: 'Broad' },
-  { keyword: 'hotel the londoner', matchType: 'Broad' },
-  { keyword: 'hotel the londoner edwardian', matchType: 'Broad' },
-  { keyword: 'hotel the londoner leicester square', matchType: 'Broad' },
-  { keyword: 'londoner hotel leicester square', matchType: 'Broad' },
-  { keyword: 'londoner hotel leicester square', matchType: 'Exact' },
-  { keyword: 'londoner hotel london', matchType: 'Broad' },
-  { keyword: 'londoner hotel london', matchType: 'Exact' },
-  { keyword: 'the londoner', matchType: 'Broad' },
-  { keyword: 'the londoner', matchType: 'Exact' },
-  { keyword: 'the londoner edwardian', matchType: 'Broad' },
-  { keyword: 'the londoner edwardian', matchType: 'Exact' },
-  { keyword: 'the londoner edwardian hotel', matchType: 'Broad' },
-  { keyword: 'the londoner edwardian hotel', matchType: 'Exact' },
-  { keyword: 'the londoner hotel', matchType: 'Broad' },
-  { keyword: 'the londoner hotel', matchType: 'Exact' },
-  { keyword: 'the londoner hotel leicester square', matchType: 'Broad' },
-  { keyword: 'the londoner hotel leicester square', matchType: 'Exact' },
-  { keyword: 'the londoner hotel london', matchType: 'Broad' },
-  { keyword: 'the londoner hotel london', matchType: 'Exact' },
-  { keyword: 'the londoner leicester square', matchType: 'Broad' },
-  { keyword: 'the londoner london', matchType: 'Broad' },
-  { keyword: 'the londoner londres', matchType: 'Broad' },
+  { keyword: 'millennium hotels and resorts', matchType: 'Broad' },
+  { keyword: 'millennium hotels and resorts', matchType: 'Exact' },
+  { keyword: 'millennium hotels singapore', matchType: 'Broad' },
+  { keyword: 'millennium hotels singapore', matchType: 'Exact' },
+  { keyword: 'millennium hotel singapore', matchType: 'Broad' },
+  { keyword: 'm hotel singapore', matchType: 'Broad' },
+  { keyword: 'm hotel singapore', matchType: 'Exact' },
+  { keyword: 'grand copthorne waterfront hotel', matchType: 'Broad' },
+  { keyword: 'grand copthorne waterfront hotel', matchType: 'Exact' },
+  { keyword: 'orchard hotel singapore', matchType: 'Broad' },
+  { keyword: 'orchard hotel singapore', matchType: 'Exact' },
+  { keyword: 'm social singapore', matchType: 'Broad' },
+  { keyword: 'm social singapore', matchType: 'Exact' },
+  { keyword: "copthorne king's hotel singapore", matchType: 'Broad' },
+  { keyword: 'mymillennium', matchType: 'Broad' },
+  { keyword: 'mymillennium', matchType: 'Exact' },
+  { keyword: 'mymillennium member rates', matchType: 'Broad' },
+  { keyword: 'millennium hotels booking', matchType: 'Broad' },
+  { keyword: 'millennium hotels official site', matchType: 'Exact' },
+  { keyword: 'book millennium hotels singapore', matchType: 'Broad' },
+  { keyword: 'millennium hotels singapore offers', matchType: 'Broad' },
 ]
 
 export const buildLondonerCampaignSummary = ({ platformId, tactic }: MaxCampaignRef): CampaignSettingsSummary => {
@@ -168,8 +164,8 @@ export const buildLondonerCampaignSummary = ({ platformId, tactic }: MaxCampaign
       {
         label: 'Audience strategy',
         value: isProspecting
-          ? 'Prospecting: new travellers in France interested in London stays'
-          : 'Remarketing: website visitors, abandoned bookings and past guests',
+          ? 'Prospecting: new travellers in the UK interested in Singapore stays'
+          : 'Retargeting: UK website visitors, abandoned bookings and past guests',
       },
       ...targeting.slice(2),
     ],

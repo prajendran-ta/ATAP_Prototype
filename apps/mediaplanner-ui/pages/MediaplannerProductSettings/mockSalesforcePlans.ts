@@ -80,7 +80,7 @@ export interface MockProduct {
   shipToCount: number
   /**
    * Optional explicit Ship_To by BPID. When set it wins over shipToCount/shipToOffset, so a plan
-   * can point at a specific property (e.g. The Londoner Hotel) instead of an index into the list.
+   * can point at a specific property (e.g. Millennium Hotels and Resorts) instead of an index into the list.
    */
   shipToBpids?: string[]
   /**
@@ -193,7 +193,7 @@ export const MOCK_SF_PLAN_ONE: MockSalesforcePlan = {
     platforms: [
       {
         category: 'Drive Direct Bookings (Lower-Funnel Tactics)',
-        platform: 'Paid Search - Google & Bing (Brand, Generic, PMax, Display & Meta Remarketing)',
+        platform: 'Paid Search - Google & Bing (Brand, Generic, PMax, Display & Meta Retargeting)',
         // total ~189,000, distributed proportional to seasonalPct
         monthly: [18900, 15120, 11340, 11340, 13230, 17010, 17010, 15120, 15120, 17010, 18900, 18900],
       },
@@ -410,7 +410,7 @@ export const MOCK_SF_PLAN_TWO: MockSalesforcePlan = {
 }
 
 /**
- * The Londoner Hotel — demo plan (GBP, single property, 2 products: Agency + Metasearch).
+ * Millennium Hotels and Resorts — demo plan (GBP, single property, 2 products: Agency + Metasearch).
  * Ids/names/budgets come from the shared Londoner source of truth. Monthly rows are
  * seasonalPct × channel budget (all exact integers, each row sums to its channel budget).
  */
@@ -796,7 +796,7 @@ export function getMockSalesforcePlan(planId?: string): MockSalesforcePlan | und
   return MOCK_SF_PLANS.find(p => p.id === planId)
 }
 
-/** The mocked Salesforce plan for a demo advertiser (The Londoner Hotel or one of the 10), by BPID. */
+/** The mocked Salesforce plan for a demo advertiser (Millennium Hotels and Resorts or one of the 10), by BPID. */
 export function getMockSalesforcePlanForAdvertiser(bpid: string): MockSalesforcePlan | undefined {
   const normalized = String(bpid ?? '').trim().toLowerCase()
   if (!normalized) return undefined

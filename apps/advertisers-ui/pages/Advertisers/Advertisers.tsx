@@ -36,7 +36,7 @@ import { DEMO_ADVERTISERS, getDemoAdvertiserByBpid } from '@mediahub/mediahub-ui
 import { mappedCampaigns } from '@mediahub/mediahub-ui/pages/CampaignMapping/mockData/campaigns'
 import { unmappedCampaigns } from '@mediahub/mediahub-ui/pages/CampaignMapping/mockData/unmappedCampaigns'
 
-// Demo advertisers' (The Londoner Hotel + the 19 in demoAdvertisers.ts) summary, computed from the
+// Demo advertisers' (Millennium Hotels and Resorts + the 19 in demoAdvertisers.ts) summary, computed from the
 // same mock rows Campaign Setup shows, so the list agrees with the detail screens.
 //  - Campaigns: mapped campaigns / (mapped + still-to-map rows for this BPID)
 //  - OBA: only paid search, display and video are in the OBA plan (metasearch is billed outside it)

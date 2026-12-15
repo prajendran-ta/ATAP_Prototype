@@ -2,20 +2,20 @@ import type { CampaignFlowData, DisplayBanner, RawCampaignPlatform, SearchAdConf
 import { LONDONER_MAX_LANGUAGES } from '../../shared/campaignNaming'
 
 /**
- * Flow profile for The Londoner Hotel ('Create campaigns with Max').
+ * Flow profile for Millennium Hotels and Resorts ('Create campaigns with Max').
  *
  * Max only ships an Amadeus Hotels dataset, so for the advertisers picked in the first step the flow
- * reuses it with the brand name replaced (see setFlowAdvertiserName). The Londoner has a real
+ * reuses it with the brand name replaced (see setFlowAdvertiserName). Millennium Hotels and Resorts has a real
  * brief on top of that, applied here as data overrides:
- *  - platforms: Google Ads (Brand + Generic) and Amadeus DSP (Prospecting + Remarketing) only,
- *  - platform settings: location targeting France, the suggested brand + generic keywords adopted,
- *    the suggested creatives adopted (images are uploaded later) in French and English,
+ *  - platforms: Google Ads (Brand + Generic) and Amadeus DSP (Prospecting + Retargeting) only,
+ *  - platform settings: location targeting United Kingdom (travellers to the Singapore hotels), the suggested
+ *    brand + generic keywords adopted, the suggested creatives adopted in English,
  *  - splits: first level = Tactic, second level = none (see buildClosedWonDraft, which reads the
  *    profile through getFlowProfile()).
  * Everything is a pure data override; no component knows about the Londoner.
  */
 
-const NAME = 'The Londoner Hotel'
+const NAME = 'Millennium Hotels and Resorts'
 
 // Budgets by tactic for the platforms in this flow (GBP). Paid search 192,000 + Display 120,000 = 312,000
 // of the 480,000 media plan (video and metasearch are created separately).
@@ -36,109 +36,89 @@ const mediaPlanTable = (): CampaignFlowData['conversation']['mediaPlanTable'] =>
       subtotal: '£120,000',
       items: [
         { tactic: 'Prospecting', platforms: ['amadeus-dsp'], budget: '£72,000' },
-        { tactic: 'Remarketing', platforms: ['amadeus-dsp'], budget: '£48,000' },
+        { tactic: 'Retargeting', platforms: ['amadeus-dsp'], budget: '£48,000' },
       ],
     },
   ],
 })
 
-// Suggested keywords (adopted as-is): brand = the hotel and its direct-booking intents; generic = London
-// stays, in English and in French for the French market being targeted.
+// Suggested keywords (adopted as-is): brand = the group, its Singapore hotels and MyMillennium direct-booking
+// intents; generic = Singapore stays. English, the creative language of the brief.
 const BRAND_KEYWORDS = [
-  'The Londoner Hotel',
-  'The Londoner London',
-  'The Londoner Hotel Leicester Square',
-  'The Londoner Hotel booking',
-  'The Londoner Hotel rooms',
-  'The Londoner Hotel suites',
-  'The Londoner Hotel offers',
-  'The Londoner Hotel rates',
-  'The Londoner Hotel availability',
-  'book The Londoner Hotel',
-  'The Londoner Hotel official',
-  'The Londoner Hotel reservations',
-  'The Londoner Hotel spa',
-  'The Londoner Hotel rooftop',
-  'The Londoner Hotel weekend',
-  'The Londoner Hotel city break',
-  'The Londoner Hotel direct',
-  'hôtel The Londoner',
-  'The Londoner Hotel Londres',
-  'réserver The Londoner Hotel',
+  'Millennium Hotels and Resorts',
+  'Millennium Hotels Singapore',
+  'M Hotel Singapore',
+  'Grand Copthorne Waterfront Hotel',
+  'Orchard Hotel Singapore',
+  'M Social Singapore',
+  "Copthorne King's Hotel Singapore",
+  'MyMillennium',
+  'MyMillennium member rates',
+  'Millennium Hotels booking',
+  'Millennium Hotels Singapore offers',
+  'Millennium Hotels rates',
+  'book Millennium Hotels Singapore',
+  'Millennium Hotels official site',
+  'Millennium Hotels reservations',
+  'Millennium Hotels breakfast offer',
+  'Millennium Hotels direct',
 ]
 const GENERIC_KEYWORDS = [
-  'London hotel',
-  'hotels in London',
-  'luxury hotel London',
-  'boutique hotel London',
-  'hotel Leicester Square',
-  'hotel West End London',
-  'city break London',
-  'weekend in London',
-  'family hotel London',
-  'spa hotel London',
-  'best hotels London',
-  'hôtel Londres',
-  'hôtel de luxe Londres',
-  'hôtel Londres centre',
-  'hôtel Leicester Square',
-  'week-end à Londres',
-  'séjour Londres',
-  'séjour romantique Londres',
-  'hôtel Londres Eurostar',
-  'meilleur hôtel Londres',
+  'Singapore hotel',
+  'hotels in Singapore',
+  'luxury hotel Singapore',
+  'Orchard Road hotel',
+  'Marina Bay hotel',
+  'Singapore city centre hotel',
+  'Singapore city break',
+  'Singapore holiday from UK',
+  'Singapore stopover hotel',
+  'family hotel Singapore',
+  'best hotels Singapore',
+  'Singapore hotel deals',
 ]
 
-// Search ad modelled on the example Google result: "The Londoner | The Londoner Hotel" with three sitelinks.
+// Paid search creatives (logo + images) uploaded to public/Millenum/; file names contain spaces, so encode them.
+const millenniumAsset = (file: string) => `/Millenum/${encodeURIComponent(file)}`
+
+// Search ad modelled on the live Google result for Millennium Hotels (MyMillennium membership, five sitelinks).
 const SEARCH_EN = {
-  headline: 'The Londoner | The Londoner Hotel',
+  headline: 'MyMillennium Member Rates | MyMillennium Membership',
   description:
-    'Luxury stays, spa packages, theatre dining deals and culture packages. Browse exclusive hotel offers at The Londoner.',
-}
-const SEARCH_FR = {
-  headline: 'The Londoner | Hôtel de luxe à Londres',
-  description:
-    'Séjours de luxe, forfaits spa, offres dîner-théâtre et forfaits culture. Découvrez les offres exclusives de The Londoner.',
+    'Discover MyMillennium membership and enjoy dining privileges at participating hotels. Join MyMillennium for exclusive member rates, rewarding stays and privileges. Official Website.',
 }
 const SEARCH_AD: SearchAdConfig = {
-  displayName: 'The Londoner',
-  displayUrl: 'https://www.thelondoner.com',
-  logo: '/creatives/londoner/search/logo.jpg',
+  displayName: 'Millennium Hotels',
+  displayUrl: 'https://www.millenniumhotels.com',
+  logo: millenniumAsset('Screenshot 2026-12-15 at 09.56.37.png'),
   images: [
-    { name: 'Lobby', path: '/creatives/londoner/search/lobby.jpg' },
-    { name: 'Suite living room', path: '/creatives/londoner/search/suite.jpg' },
+    { name: 'M Social Singapore lobby', path: millenniumAsset('M Social Singapore Lobby.jpg') },
+    { name: 'M Hotel Singapore guest room', path: millenniumAsset('images (3).jpeg') },
+    { name: 'Rooftop pool, Singapore', path: millenniumAsset('Exploring-Millennium-Hotels-and-Resorts-Singapore.webp') },
   ],
   sitelinks: [
     {
-      title: 'Official Website',
-      description: 'Book directly with us for exclusive rates and access to the private guest Residence.',
+      title: 'Book Direct with MyMillennium',
+      description: 'Book direct with MyMillennium to enjoy member rates and exclusive privileges.',
     },
-    { title: 'Book Direct', description: 'Enjoy our pool, gym, superfood clinic and much more at The Retreat' },
-    { title: 'Spa, Wellness & Beauty', description: 'An urban sanctuary with pool, spa, gym, hair salon & more' },
+    { title: 'Explore Hotels', description: 'Over 100 Hotels Around the Globe. Excellent Locations & Great Service' },
+    { title: 'Hotels And Destinations', description: 'Explore luxury at Millennium Hotels Premium accommodations worldwide' },
+    { title: 'Special Offers & Packages', description: 'Exclusive discounts and benefits Sign up as a member for free' },
+    { title: 'Book Early with Breakfast', description: 'The earlier you book, the more you save!' },
   ],
-  localizedSitelinks: {
-    fr: [
-      {
-        title: 'Site officiel',
-        description: "Réservez directement chez nous pour des tarifs exclusifs et l'accès à la Résidence privée.",
-      },
-      { title: 'Réserver en direct', description: 'Profitez de la piscine, du gym, de la clinique superfood et plus encore à The Retreat' },
-      { title: 'Spa, bien-être & beauté', description: 'Un sanctuaire urbain avec piscine, spa, gym, salon de coiffure et plus' },
-    ],
-  },
 }
 
-// HTML5 display banners (Google Web Designer, DV360) served from public/creatives/londoner/<size>/index.html.
+// HTML5 display banners (Google Web Designer) for the Amadeus DSP Prospecting and Retargeting campaigns, served from
+// public/Millenum/2021.12.07_MHR_GMKL_<size>/index.html.
 export const LONDONER_BANNERS: DisplayBanner[] = [
   { id: '300x250', size: '300x250', width: 300, height: 250 },
   { id: '300x600', size: '300x600', width: 300, height: 600 },
   { id: '728x90', size: '728x90', width: 728, height: 90 },
   { id: '160x600', size: '160x600', width: 160, height: 600 },
-].map(banner => ({ ...banner, path: `/creatives/londoner/${banner.size}/index.html` }))
+].map(banner => ({ ...banner, path: `/Millenum/2021.12.07_MHR_GMKL_${banner.size}/index.html` }))
 
 // The display copy lives in the banners themselves; these fields only describe it.
 const DISPLAY_NOTE_EN = 'Messaging is defined in the HTML5 banners'
-const DISPLAY_NOTE_FR = 'Le message est défini dans les bannières HTML5'
 
 /** Returns a copy of `data` (already carrying the advertiser name) with the Londoner brief applied. */
 export const applyLondonerProfile = (data: CampaignFlowData): CampaignFlowData => {
@@ -146,17 +126,17 @@ export const applyLondonerProfile = (data: CampaignFlowData): CampaignFlowData =
 
   next.basicInfo = {
     ...next.basicInfo,
-    campaignName: `${NAME} France 2027 Campaign`,
+    campaignName: `${NAME} UK to Singapore 2027 Campaign`,
     mediaPlanName: `${NAME} — 2027`,
-    // Market (France) is part of the fixed prefix: LON_2027_FR_<PLATFORM>_<TACTIC>.
+    // Travellers from the UK (origin) to the Singapore hotels (destination).
     namingConvention: 'Channel_Tactic_OriginMarket_DestinationMarket_Language',
-    nameParts: { origin: 'FR', destination: 'GB', language: 'French', languageByChannel: LONDONER_MAX_LANGUAGES },
+    nameParts: { origin: 'GB', destination: 'SG', language: 'English', languageByChannel: LONDONER_MAX_LANGUAGES },
   }
   next.keywords = { ...next.keywords, brand: BRAND_KEYWORDS, generic: GENERIC_KEYWORDS }
 
-  // One property (the hotel itself). The brief splits by Tactic, so this list is not used to split, but it
+  // One property (the Singapore hotels). The brief splits by Tactic, so this list is not used to split, but it
   // keeps the Paris example properties from showing up anywhere.
-  next.properties = [`${NAME} — London`]
+  next.properties = [`${NAME} — Singapore`]
   next.propertyMediaPlans = (next.propertyMediaPlans ?? []).map(plan => ({ ...plan, properties: next.properties }))
 
   // Only the two platforms of the brief, in both selectable plans.
@@ -171,8 +151,9 @@ export const applyLondonerProfile = (data: CampaignFlowData): CampaignFlowData =
         tactics: ['Brand', 'Generic'],
         targeting: {
           ...platform.targeting,
-          location: 'France',
-          audience: 'Destination London intenders; In-market: Hotels; Custom audience (first-party)',
+          location: 'United Kingdom',
+          audience:
+            'UK travellers to Singapore; In-market: Hotels in Singapore; Custom audience (first-party): Millennium loyalty members (MyMillennium)',
         },
         creative: {
           ...platform.creative,
@@ -180,7 +161,7 @@ export const applyLondonerProfile = (data: CampaignFlowData): CampaignFlowData =
           searchAd: SEARCH_AD,
           assetImages: [],
           destination:
-            'https://www.thelondoner.com/?utm_source=google&utm_medium=cpc&utm_campaign=lon_2027_google',
+            'https://www.millenniumhotels.com/?utm_source=google&utm_medium=cpc&utm_campaign=sin_2027_uk_google',
         },
       } as RawCampaignPlatform
     }
@@ -190,8 +171,9 @@ export const applyLondonerProfile = (data: CampaignFlowData): CampaignFlowData =
         splitBy: 'None (By Tactic)',
         targeting: {
           ...platform.targeting,
-          location: 'France',
-          audience: 'First-party; affinity: Travel & Luxury; in-market: Hotels; London destination intenders',
+          location: 'United Kingdom',
+          audience:
+            'First-party: Millennium website visitors 30d, Millennium abandoned bookings; affinity: Travel & Luxury; in-market: Hotels in Singapore; UK long-haul luxury travellers',
         },
         creative: {
           ...platform.creative,
@@ -201,21 +183,21 @@ export const applyLondonerProfile = (data: CampaignFlowData): CampaignFlowData =
           banners: LONDONER_BANNERS,
           assetImages: [],
           destination:
-            'https://www.thelondoner.com/?utm_source=amadeus_dsp&utm_medium=display&utm_campaign=lon_2027_dsp',
+            'https://www.millenniumhotels.com/?utm_source=amadeus_dsp&utm_medium=display&utm_campaign=sin_2027_uk_dsp',
         },
       } as RawCampaignPlatform
     }
     return platform
   })
 
-  // French copy (English is always shown first; France adds the French tab).
-  next.localizedCreative = {
-    ...next.localizedCreative,
-    'google-ads': { ...next.localizedCreative['google-ads'], fr: SEARCH_FR },
-    'amadeus-dsp': {
-      ...next.localizedCreative['amadeus-dsp'],
-      fr: { headline: DISPLAY_NOTE_FR, description: DISPLAY_NOTE_FR },
-    },
-  }
+  // English only: drop the dataset's French copy for the brief's platforms.
+  next.localizedCreative = Object.fromEntries(
+    Object.entries(next.localizedCreative).map(([platformId, copy]) => {
+      if (platformId !== 'google-ads' && platformId !== 'amadeus-dsp') return [platformId, copy]
+      const rest = { ...copy }
+      delete rest.fr
+      return [platformId, rest]
+    }),
+  )
   return next
 }

@@ -41,6 +41,7 @@ export const colors = {
   forest_10: '#F0FFEC',
   forest_60: '#6DC354',
   forest_70: '#569643',
+  forest_90: '#023A00',
 
   // Pumpkin Colors (Warning)
   pumpkin_10: '#FFF0E6',

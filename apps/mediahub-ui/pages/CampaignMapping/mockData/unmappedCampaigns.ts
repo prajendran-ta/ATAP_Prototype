@@ -13,14 +13,14 @@
 import { LONDONER, LONDONER_EXTERNAL_ADVERTISERS as LN_EXT, londonerFirst } from '../../../shared/londonerHotel'
 import { isLondonerFollowed, isDemoFollowed } from '../../../shared/londonerFollowStore'
 import { maxCampaignName, type MaxCampaignRef } from '../../../components/CampaignFlow/londonerMaxCampaigns'
-import { campaignNameFor, type CampaignChannel } from '../../../shared/campaignNaming'
+import { LONDONER_MAX_LANGUAGES, campaignNameFor, type CampaignChannel } from '../../../shared/campaignNaming'
 import { DEMO_ADVERTISERS, activeChannels, currentDemoAdvertiser, getDemoAdvertiserByBpid } from '../../../shared/demoAdvertisers'
 import type { DemoAdvertiser } from '../../../shared/demoAdvertisers'
 
 export type MappingState = 'mapped' | 'unmapped'
 
 export interface UnmappedCampaign {
-  /** Set on the campaigns created by 'Create campaigns with Max' (The Londoner Hotel): drives the campaign summary drawer. */
+  /** Set on the campaigns created by 'Create campaigns with Max' (Millennium Hotels and Resorts): drives the campaign summary drawer. */
   maxCampaign?: MaxCampaignRef
   /** Stable row id (prototype only). */
   id: string
@@ -97,7 +97,7 @@ export interface UnmappedCampaign {
 // Mapping an advertiser the current user follows makes the row show in BOTH My Campaigns and All Campaigns; any
 // other mapped advertiser shows in All only. Follow state lives in the follow stores (Advertisers page).
 export function isFollowedBpid(bpid: string | undefined): boolean {
-  // The Londoner follow state is user-controlled (Advertisers page) and persisted, not static.
+  // Millennium Hotels and Resorts follow state is user-controlled (Advertisers page) and persisted, not static.
   if (bpid === LONDONER.bpid) return isLondonerFollowed()
   // Demo advertisers follow the persisted state.
   return !!bpid && !!getDemoAdvertiserByBpid(bpid) && isDemoFollowed(bpid)
@@ -659,7 +659,7 @@ const legacyUnmappedCampaigns: UnmappedCampaign[] = [
     expandable: false,
   },
 
-  // ---- The Londoner Hotel (BP-910077) demo rows — ids/names from shared/londonerHotel.ts ----
+  // ---- Millennium Hotels and Resorts (BP-910077) demo rows — ids/names from shared/londonerHotel.ts ----
   {
     id: 'um-ln001',
     platform: 'SA360',
@@ -724,8 +724,8 @@ const legacyUnmappedCampaigns: UnmappedCampaign[] = [
     advertiserBid: LONDONER.bpid,
     externalAdvertiserName: LN_EXT['Amadeus DSP'].name,
     externalAdvertiserId: LN_EXT['Amadeus DSP'].id,
-    maxCampaign: { platformId: 'amadeus-dsp', tactic: 'Remarketing' },
-    externalCampaignName: maxCampaignName({ platformId: 'amadeus-dsp', tactic: 'Remarketing' }),
+    maxCampaign: { platformId: 'amadeus-dsp', tactic: 'Retargeting' },
+    externalCampaignName: maxCampaignName({ platformId: 'amadeus-dsp', tactic: 'Retargeting' }),
     externalCampaignId: 'DSP-LN-2002',
     advertiserMapping: 'mapped',
     campaignMapping: 'mapped',
@@ -743,7 +743,7 @@ const legacyUnmappedCampaigns: UnmappedCampaign[] = [
     advertiserBid: LONDONER.bpid,
     externalAdvertiserName: LN_EXT['DV360'].name,
     externalAdvertiserId: LN_EXT['DV360'].id,
-    externalCampaignName: campaignNameFor(LONDONER.bpid, 'YouTube', 'Prospecting'),
+    externalCampaignName: campaignNameFor(LONDONER.bpid, 'YouTube', 'Prospecting', { language: LONDONER_MAX_LANGUAGES.YouTube }),
     externalCampaignId: 'DV-LN-3001',
     advertiserMapping: 'mapped',
     campaignMapping: 'mapped',
@@ -761,7 +761,7 @@ const legacyUnmappedCampaigns: UnmappedCampaign[] = [
     advertiserBid: LONDONER.bpid,
     externalAdvertiserName: LN_EXT['DV360'].name,
     externalAdvertiserId: LN_EXT['DV360'].id,
-    externalCampaignName: campaignNameFor(LONDONER.bpid, 'YouTube', 'Retargeting'),
+    externalCampaignName: campaignNameFor(LONDONER.bpid, 'YouTube', 'Retargeting', { language: LONDONER_MAX_LANGUAGES.YouTube }),
     externalCampaignId: 'DV-LN-3002',
     advertiserMapping: 'mapped',
     campaignMapping: 'mapped',
@@ -800,28 +800,11 @@ const legacyUnmappedCampaigns: UnmappedCampaign[] = [
     externalCampaignName: campaignNameFor(LONDONER.bpid, 'Metasearch', 'CPC'),
     externalCampaignId: 'WIHP-LN-5001',
     advertiserMapping: 'mapped',
-    campaignMapping: 'unmapped',
-    invoiceMapping: 'unmapped',
-    offersMapping: 'unmapped',
-    obaMapping: 'unmapped',
+    campaignMapping: 'mapped',
+    invoiceMapping: 'mapped',
+    offersMapping: 'mapped',
+    obaMapping: 'mapped',
     campaignStatus: 'pause',
-    isFollowed: true,
-    expandable: false,
-  },
-  {
-    id: 'um-ln009',
-    platform: 'SA360',
-    advertiserName: '',
-    advertiserBid: '',
-    externalAdvertiserName: `${LN_EXT.SA360.name} - Legacy`,
-    externalAdvertiserId: '8100781',
-    externalCampaignName: campaignNameFor(undefined, 'PaidSearch', 'Brand', { origin: 'GB', destination: 'GB' }),
-    externalCampaignId: 'GA-LN-1901',
-    advertiserMapping: 'unmapped',
-    campaignMapping: 'unmapped',
-    invoiceMapping: 'unmapped',
-    offersMapping: 'unmapped',
-    campaignStatus: 'live',
     isFollowed: true,
     expandable: false,
   },
@@ -833,7 +816,7 @@ const legacyUnmappedCampaigns: UnmappedCampaign[] = [
     advertiserBid: '',
     externalAdvertiserName: 'London Hotels Group (shared DSP seat)',
     externalAdvertiserId: '8100792',
-    externalCampaignName: campaignNameFor(undefined, 'Display', 'Prospecting', { origin: 'GB', destination: 'GB' }),
+    externalCampaignName: campaignNameFor(undefined, 'Display', 'Prospecting', { origin: 'GB', destination: 'SG' }),
     externalCampaignId: 'DSP-LN-2901',
     advertiserMapping: 'unmapped',
     campaignMapping: 'unmapped',
@@ -905,7 +888,7 @@ const generateUnmappedFor = (adv: DemoAdvertiser, advIndex: number, existing: Un
   })
 }
 
-// The Londoner's rows (ids 'um-ln…') come first, so every list and filter option derived from them starts with it.
+// Millennium Hotels and Resorts' rows (ids 'um-ln…') come first, so every list and filter option derived from them starts with it.
 export const unmappedCampaigns: UnmappedCampaign[] = londonerFirst(
   [
     ...baseUnmappedCampaigns,
@@ -968,7 +951,7 @@ export const mappingStateOptions = [
 // ---- Mapping-drawer option lists (prototype stubs) ----
 
 /**
- * Advertiser (BPID) catalog shown in the mapping drawer's Advertiser (BPID) select: The Londoner first, then the
+ * Advertiser (BPID) catalog shown in the mapping drawer's Advertiser (BPID) select: Millennium Hotels and Resorts first, then the
  * demo advertisers. It includes both followed and non-followed advertisers so the "map an unmapped advertiser"
  * flow can demonstrate: mapping to a followed advertiser -> row shows in My + All; mapping to a non-followed
  * advertiser -> row shows in All only.
@@ -1007,7 +990,7 @@ export const subTypeOptions = [
   { label: 'Brand', value: 'brand' },
   { label: 'Non-Brand', value: 'non-brand' },
   { label: 'Prospecting', value: 'prospecting' },
-  { label: 'Remarketing', value: 'remarketing' },
+  { label: 'Retargeting', value: 'retargeting' },
   { label: 'Core', value: 'core' },
 ]
 
@@ -1083,7 +1066,7 @@ export function mappingUnitName(platform: string | undefined): string {
   }
 }
 
-/** External advertisers available to map under a chosen platform/BPID (prototype stub): The Londoner's first. */
+/** External advertisers available to map under a chosen platform/BPID (prototype stub): Millennium Hotels and Resorts' first. */
 export const externalAdvertiserSelectOptions: { label: string; value: string }[] = [
   { label: `${LN_EXT['SA360'].name} (${LN_EXT['SA360'].id})`, value: LN_EXT['SA360'].id },
   { label: `${LN_EXT['Amadeus DSP'].name} (${LN_EXT['Amadeus DSP'].id})`, value: LN_EXT['Amadeus DSP'].id },

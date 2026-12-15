@@ -2,12 +2,12 @@ import { LONDONER, isLondonerAdvertiser } from './londonerHotel'
 import { DEMO_ADVERTISERS, findDemoAdvertiser } from './demoAdvertisers'
 
 /**
- * Follow state for the demo advertisers (The Londoner Hotel + the 19 in demoAdvertisers.ts).
+ * Follow state for the demo advertisers (Millennium Hotels and Resorts + the 19 in demoAdvertisers.ts).
  *
  * The real follow state lives in the Advertisers backend, which doesn't know the mock advertisers,
  * so the Advertisers mock link keeps it here instead. Every "My ..." scope (My Campaigns, My Plans,
  * My OBA, My Audience, the Advertisers "following" toggle) reads this one store so they all agree.
- * It is persisted (localStorage) as { [BPID]: boolean } so it survives a reload. The Londoner
+ * It is persisted (localStorage) as { [BPID]: boolean } so it survives a reload. Millennium Hotels and Resorts
  * defaults to followed; each demo advertiser uses its `followedByDefault`.
  *
  * Kept in this file (its original name) so existing imports keep working.
@@ -74,7 +74,7 @@ export function isFollowedLondoner(advertiser: string | number | undefined | nul
 }
 
 /**
- * Stable sort that floats The Londoner Hotel rows to the top (other rows keep their order).
+ * Stable sort that floats Millennium Hotels and Resorts rows to the top (other rows keep their order).
  * (Only the Londoner is pinned; the other demo advertisers sort normally below it.)
  */
 export function londonerFirst<T>(rows: T[], isLondonerRow: (row: T) => boolean): T[] {

@@ -1578,7 +1578,7 @@
             "custom segments",
             "in-market"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         },
         "metaFacebook": {
@@ -1591,7 +1591,7 @@
             "demographics",
             "Advantage+ audience"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         },
         "microsoftAds": {
@@ -1599,12 +1599,12 @@
           "defaultRationale": "No default selection; configure only when required.",
           "values": [
             "Not set",
-            "Remarketing",
+            "Retargeting",
             "customer match",
             "in-market",
             "LinkedIn profile targeting"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         },
         "linkedInAds": {
@@ -1619,7 +1619,7 @@
             "skills",
             "demographics"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         },
         "tiktokAds": {
@@ -1633,7 +1633,7 @@
             "behavior",
             "demographics"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         },
         "dv360": {
@@ -1647,7 +1647,7 @@
             "custom intent",
             "demo"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         },
         "cm360": {
@@ -1658,7 +1658,7 @@
             "Audience segment",
             "placement audience rules"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences. CM360 is used for trafficking, ad serving, and measurement rather than media buying.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences. CM360 is used for trafficking, ad serving, and measurement rather than media buying.",
           "supported": true
         },
         "sa360": {
@@ -1670,7 +1670,7 @@
             "customer match",
             "demographic targets"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         },
         "derbySoft": {
@@ -1682,7 +1682,7 @@
             "device",
             "geography"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         },
         "wihp": {
@@ -1694,7 +1694,7 @@
             "device",
             "geography"
           ],
-          "instructions": "Leave optional. Add only consented first-party, remarketing, or approved prospecting audiences.",
+          "instructions": "Leave optional. Add only consented first-party, retargeting, or approved prospecting audiences.",
           "supported": true
         }
       }
@@ -2091,7 +2091,7 @@
           "values": [
             "Not set",
             "Customer lists",
-            "remarketing lists",
+            "retargeting lists",
             "demographics",
             "content labels",
             "placement exclusions"
@@ -2116,7 +2116,7 @@
           "defaultRationale": "No default selection; configure only when required.",
           "values": [
             "Not set",
-            "Remarketing exclusions",
+            "Retargeting exclusions",
             "customer match exclusions",
             "demographic exclusions"
           ],
@@ -2172,7 +2172,7 @@
           "defaultRationale": "No default selection; configure only when required.",
           "values": [
             "Not set",
-            "Remarketing exclusions",
+            "Retargeting exclusions",
             "customer match exclusions"
           ],
           "instructions": "Add exclusions only with a clear purpose, such as suppressing recent bookers, employees, or existing customers. Keep exclusion logic visible in the review step.",

@@ -42,7 +42,7 @@ const BASE_MOCK_AUDIENCES: MockAudience[] = [
 ]
 
 /**
- * The Londoner Hotel audiences. Only audience-enabled platforms are used (Google ADS, Amadeus DSP,
+ * Millennium Hotels and Resorts audiences. Only audience-enabled platforms are used (Google ADS, Amadeus DSP,
  * Google DV360); metasearch has no audience targeting. Platform records are cloned per audience and
  * `channels` is derived from them so the two never drift apart.
  */
@@ -64,31 +64,31 @@ const londonerAudience = (
 
 const LONDONER_AUDIENCES: MockAudience[] = [
   londonerAudience(
-    { id: 'aud-ln001', audienceName: 'Londoner website visitors 30d', dataType: 'ADVERTISER', audienceSize: 310000, lastUpload: '09 Nov 2026', nextUpload: '16 Nov 2026', audienceRuleIds: ['rule-009'] },
+    { id: 'aud-ln001', audienceName: 'Millennium website visitors 30d', dataType: 'ADVERTISER', audienceSize: 310000, lastUpload: '09 Nov 2026', nextUpload: '16 Nov 2026', audienceRuleIds: ['rule-009'] },
     ['Google ADS', 'Amadeus DSP', 'Google DV360'],
   ),
   londonerAudience(
-    { id: 'aud-ln002', audienceName: 'Londoner abandoned bookings', dataType: 'ADVERTISER', audienceSize: 4200, lastUpload: '12 Nov 2026', nextUpload: '19 Nov 2026', audienceRuleIds: ['rule-012'] },
+    { id: 'aud-ln002', audienceName: 'Millennium abandoned bookings', dataType: 'ADVERTISER', audienceSize: 4200, lastUpload: '12 Nov 2026', nextUpload: '19 Nov 2026', audienceRuleIds: ['rule-012'] },
     ['Google ADS', 'Amadeus DSP'],
   ),
   londonerAudience(
-    { id: 'aud-ln003', audienceName: 'London weekend breakers', dataType: 'DATAPARTNER', audienceSize: 86000, lastUpload: '05 Nov 2026', nextUpload: '12 Nov 2026', audienceRuleIds: ['rule-009', 'rule-013'] },
+    { id: 'aud-ln003', audienceName: 'UK travellers to Singapore', dataType: 'DATAPARTNER', audienceSize: 86000, lastUpload: '05 Nov 2026', nextUpload: '12 Nov 2026', audienceRuleIds: ['rule-009', 'rule-013'] },
     ['Google ADS', 'Google DV360'],
   ),
   londonerAudience(
-    { id: 'aud-ln004', audienceName: 'US long-haul luxury travellers', dataType: 'DATAPARTNER', audienceSize: 52000, lastUpload: '29 Oct 2026', nextUpload: '05 Nov 2026', audienceRuleIds: ['rule-011'] },
+    { id: 'aud-ln004', audienceName: 'UK long-haul luxury travellers', dataType: 'DATAPARTNER', audienceSize: 52000, lastUpload: '29 Oct 2026', nextUpload: '05 Nov 2026', audienceRuleIds: ['rule-011'] },
     ['Amadeus DSP', 'Google DV360'],
   ),
   londonerAudience(
-    { id: 'aud-ln005', audienceName: 'Business travellers - Central London', dataType: 'DATAPARTNER', audienceSize: 38500, lastUpload: '22 Oct 2026', nextUpload: '29 Oct 2026', audienceRuleIds: ['rule-010'] },
+    { id: 'aud-ln005', audienceName: 'UK business travellers to Singapore', dataType: 'DATAPARTNER', audienceSize: 38500, lastUpload: '22 Oct 2026', nextUpload: '29 Oct 2026', audienceRuleIds: ['rule-010'] },
     ['Amadeus DSP'],
   ),
   londonerAudience(
-    { id: 'aud-ln006', audienceName: 'Londoner loyalty members', dataType: 'FILE', fileId: 'londoner-loyalty-members', audienceSize: 12800, lastUpload: '14 Oct 2026', nextUpload: '21 Oct 2026', audienceRuleIds: [] },
+    { id: 'aud-ln006', audienceName: 'Millennium loyalty members', dataType: 'FILE', fileId: 'londoner-loyalty-members', audienceSize: 12800, lastUpload: '14 Oct 2026', nextUpload: '21 Oct 2026', audienceRuleIds: [] },
     ['Google ADS', 'Amadeus DSP'],
   ),
   londonerAudience(
-    { id: 'aud-ln007', audienceName: 'Londoner past guests (CRM)', dataType: 'FILE', fileId: 'londoner-past-guests-crm', audienceSize: 24600, lastUpload: '15 Oct 2026', nextUpload: '22 Oct 2026', audienceRuleIds: [] },
+    { id: 'aud-ln007', audienceName: 'Millennium past guests (CRM)', dataType: 'FILE', fileId: 'londoner-past-guests-crm', audienceSize: 24600, lastUpload: '15 Oct 2026', nextUpload: '22 Oct 2026', audienceRuleIds: [] },
     ['Google ADS', 'Google DV360'],
   ),
 ]

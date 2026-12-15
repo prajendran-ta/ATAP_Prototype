@@ -206,7 +206,7 @@ function MediaplannerProductSettings() {
   // Salesforce Ship_To = a per-product slice of hotel advertisers; these are locked.
   // Each product uses its own offset so products pick distinct (non-overlapping) properties.
   const lockedBpids = React.useMemo(() => {
-    // Explicit Ship_To by BPID (e.g. The Londoner Hotel) wins over the index slice.
+    // Explicit Ship_To by BPID (e.g. Millennium Hotels and Resorts) wins over the index slice.
     if (activeProduct?.shipToBpids?.length) return new Set(activeProduct.shipToBpids)
     const count = activeProduct?.shipToCount ?? 0
     const offset = activeProduct?.shipToOffset ?? 0

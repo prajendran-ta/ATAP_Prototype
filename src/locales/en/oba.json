@@ -144,7 +144,7 @@
     "demandGen": "DemandGen",
     "pmax": "Pmax",
     "prospecting": "Prospecting",
-    "remarketing": "Remarketing"
+    "remarketing": "Retargeting"
   },
   "details": {
     "heading": "OBA Details - {{name}}",

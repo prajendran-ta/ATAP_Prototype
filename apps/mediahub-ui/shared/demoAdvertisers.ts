@@ -1,5 +1,5 @@
 /**
- * Demo advertisers (besides The Londoner Hotel) with a full mock data set.
+ * Demo advertisers (besides Millennium Hotels and Resorts) with a full mock data set.
  *
  * Same idea as londonerHotel.ts but data-driven: each entry is a compact config and every module
  * (Advertisers list injection, Campaign Setup, OBA, Media Planner, Audience, platform connections)
@@ -197,7 +197,7 @@ const build = (seed: Seed): DemoAdvertiser => {
   }
 }
 
-/** The 19 demo advertisers, in display order (The Londoner Hotel is separate and always first). */
+/** The 19 demo advertisers, in display order (Millennium Hotels and Resorts is separate and always first). */
 export const DEMO_ADVERTISERS: DemoAdvertiser[] = SEEDS.map(build)
 
 /** Channels an advertiser actually runs (non-zero share), in display order. */

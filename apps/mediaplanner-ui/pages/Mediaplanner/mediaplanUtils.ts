@@ -179,7 +179,7 @@ export function buildPlanNameOptionsQueryFn(
  * Prototype-only seeded overview rows, all in NEW status (as if just arrived from Salesforce):
  * 1 Londoner demo plan + 19 demo-advertiser plans (alternating New / Renewal) + 2 Amendments = 22 rows.
  * Prepended to the live backend results in the overview table so the different plan types / the NEW status chip
- * can be demoed. The Londoner and demo-advertiser rows use id 'sf-plan-<key>' so each opens its own mocked
+ * can be demoed. Millennium Hotels and Resorts and demo-advertiser rows use id 'sf-plan-<key>' so each opens its own mocked
  * Salesforce plan (see mockSalesforcePlans.ts). Remove when the real Salesforce intake seeds the list.
  */
 const seededNewPlan = (
@@ -213,7 +213,7 @@ const isoToDisplayDate = (iso: string): string => {
 }
 
 export const SEEDED_NEW_PLANS: MediaplannerQL.MediaPlan[] = [
-  // The Londoner Hotel demo plan (own mocked Salesforce plan: sf-plan-londoner)
+  // Millennium Hotels and Resorts demo plan (own mocked Salesforce plan: sf-plan-londoner)
   seededNewPlan(
     0,
     LONDONER_NAMES.mediaPlan,

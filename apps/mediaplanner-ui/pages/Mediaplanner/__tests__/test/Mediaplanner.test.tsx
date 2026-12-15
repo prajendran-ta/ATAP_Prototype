@@ -378,7 +378,7 @@ describe('buildMediaPlanQueryFn', () => {
       // Prototype seeds NEW demo plans into the "All Plans" count (prepended to the backend rows).
       allPlansCount: mockGetMediaPlansResponse.data.GetMediaPlans.allPlansCount + SEEDED_NEW_PLANS.length,
       // "My Plans" also counts the seeded plans of followed demo advertisers (default follow state):
-      // The Londoner Hotel + every DEMO_ADVERTISERS entry that is followedByDefault.
+      // Millennium Hotels and Resorts + every DEMO_ADVERTISERS entry that is followedByDefault.
       myPlansCount:
         mockGetMediaPlansResponse.data.GetMediaPlans.myPlansCount +
         1 +

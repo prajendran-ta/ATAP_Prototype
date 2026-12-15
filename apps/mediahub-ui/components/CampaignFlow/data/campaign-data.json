@@ -54,11 +54,11 @@
     ],
     "Display Advertising": [
       "Prospecting",
-      "Remarketing"
+      "Retargeting"
     ],
     "Social": [
       "Prospecting",
-      "Remarketing"
+      "Retargeting"
     ]
   },
   "splitOptions": [
@@ -116,8 +116,8 @@
     "Long-stay travelers",
     "Custom audience (first-party)",
     "Lookalike audience",
-    "Remarketing — site visitors",
-    "Remarketing — cart abandoners",
+    "Retargeting — site visitors",
+    "Retargeting — cart abandoners",
     "In-market: Hotels",
     "In-market: Travel",
     "Affinity: Luxury travel",
@@ -264,7 +264,7 @@
       },
       "targeting": {
         "location": "United Kingdom; United States; Germany; Spain; Italy; Netherlands; Belgium; Switzerland; United Arab Emirates; Canada",
-        "audience": "Destination Paris intenders; In-market: Travel; Remarketing — site visitors",
+        "audience": "Destination Paris intenders; In-market: Travel; Retargeting — site visitors",
         "keywords": "Broad; Phrase; Exact; negative keyword",
         "placements": "Microsoft Audience Network placements"
       },
@@ -292,7 +292,7 @@
       "splitBy": "None (By Tactic)",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "bidding": {
         "bidStrategy": "Highest volume",
@@ -332,7 +332,7 @@
       "splitBy": "None (By Tactic)",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "bidding": {
         "bidStrategy": "Lowest cost",
@@ -371,7 +371,7 @@
       "splitBy": "Property",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "bidding": {
         "bidStrategy": "Maximum delivery",
@@ -406,7 +406,7 @@
       "splitBy": "Market",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "bidding": {
         "bidStrategy": "Automated bidding; custom bidding; fixed bid",
@@ -441,7 +441,7 @@
       "splitBy": "Market",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "bidding": {
         "bidStrategy": "Automated bidding; custom bidding; fixed bid",
@@ -476,7 +476,7 @@
       "splitBy": "Market",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "bidding": {
         "bidStrategy": "Automated bidding; custom bidding; fixed bid",
@@ -535,7 +535,7 @@
       "splitBy": "Property",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -547,7 +547,7 @@
       "splitBy": "Property",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -559,7 +559,7 @@
       "splitBy": "Property",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -571,7 +571,7 @@
       "splitBy": "Property",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -583,7 +583,7 @@
       "splitBy": "Property",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -595,7 +595,7 @@
       "splitBy": "Market",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -607,7 +607,7 @@
       "splitBy": "Market",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -619,7 +619,7 @@
       "splitBy": "Market",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -631,7 +631,7 @@
       "splitBy": "Market",
       "tactics": [
         "Prospecting",
-        "Remarketing"
+        "Retargeting"
       ],
       "generic": true
     },
@@ -1039,7 +1039,7 @@
     "Plan Your Stay"
   ],
   "mediaPlan2026": {
-    "$comment": "2026 media plan variant for Amadeus Hotels. Same $200,000 total / $20,000 fees as 2027, redistributed because the platform/campaign mix differs (no Amazon, no LinkedIn, no Google Generic, no Amadeus DSP Remarketing; Yandex and Baidu added).",
+    "$comment": "2026 media plan variant for Amadeus Hotels. Same $200,000 total / $20,000 fees as 2027, redistributed because the platform/campaign mix differs (no Amazon, no LinkedIn, no Google Generic, no Amadeus DSP Retargeting; Yandex and Baidu added).",
     "mediaPlanName": "Amadeus Hotels All year 2026 Rooms",
     "year": "2026",
     "startDate": "2026-01-01",
@@ -1094,7 +1094,7 @@
               "budget": "$18,000"
             },
             {
-              "tactic": "Remarketing",
+              "tactic": "Retargeting",
               "platforms": [
                 "dv360"
               ],
@@ -1116,7 +1116,7 @@
               "budget": "$22,500"
             },
             {
-              "tactic": "Remarketing",
+              "tactic": "Retargeting",
               "platforms": [
                 "meta",
                 "tiktok",
@@ -1188,7 +1188,7 @@
             "status2027": "unpaused"
           },
           {
-            "key": "Social|linkedin|Remarketing",
+            "key": "Social|linkedin|Retargeting",
             "status2026": "paused",
             "status2027": "unpaused"
           }
@@ -1242,7 +1242,7 @@
               "budget": "$18,000"
             },
             {
-              "tactic": "Remarketing",
+              "tactic": "Retargeting",
               "platforms": [
                 "dv360",
                 "amadeus-dsp",
@@ -1267,7 +1267,7 @@
               "budget": "$22,500"
             },
             {
-              "tactic": "Remarketing",
+              "tactic": "Retargeting",
               "platforms": [
                 "meta",
                 "tiktok",

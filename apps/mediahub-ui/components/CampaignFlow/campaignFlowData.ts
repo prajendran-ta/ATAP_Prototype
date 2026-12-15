@@ -338,7 +338,7 @@ export const setActiveAdvertiser = (key: FlowAdvertiserKey) => {
 
 /**
  * A copy of the Amadeus dataset for an advertiser picked in Max (brand name replaced everywhere), with the
- * Londoner brief applied for The Londoner Hotel. Pure: it does not touch the live flow data.
+ * Londoner brief applied for Millennium Hotels and Resorts. Pure: it does not touch the live flow data.
  */
 export const buildAdvertiserFlowData = (name: string, bpid?: string): CampaignFlowData => {
   const escaped = JSON.stringify(name).slice(1, -1)
@@ -351,7 +351,7 @@ export const setFlowAdvertiserName = (name: string, bpid?: string) => {
   activeAdvertiser = 'amadeus'
   applyActiveDataset('amadeus') // start from the pristine dataset
   advertiserNameOverride = name
-  // The Londoner has its own brief (platforms, France targeting, keywords, creatives, splits).
+  // Millennium Hotels and Resorts has its own brief (platforms, UK -> Singapore targeting, keywords, creatives, splits).
   flowProfile = bpid === LONDONER.bpid ? 'londoner' : null
   Object.assign(campaignFlowData, buildAdvertiserFlowData(name, bpid))
 }

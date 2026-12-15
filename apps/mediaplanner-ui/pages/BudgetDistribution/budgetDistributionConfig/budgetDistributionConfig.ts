@@ -114,7 +114,7 @@ export const BUDGET_DISTRIBUTION_SCHEMA = [
           },
           {
             tactic: MediaTacticEnum.Remarketing,
-            label: 'Remarketing',
+            label: 'Retargeting',
             defaults: {
               calculationMode: 'CPM',
               marginPct: 0,
@@ -150,7 +150,7 @@ export const BUDGET_DISTRIBUTION_SCHEMA = [
           },
           {
             tactic: MediaTacticEnum.Remarketing,
-            label: 'Remarketing',
+            label: 'Retargeting',
             defaults: {
               calculationMode: 'CPM',
               marginPct: 0,
@@ -171,7 +171,7 @@ export const BUDGET_DISTRIBUTION_SCHEMA = [
         label: 'Facebook/IG',
         tactics: [
           { tactic: MediaTacticEnum.Prospecting, label: 'Prospecting', defaults: { marginPct: 50, marginValue: 0 } },
-          { tactic: MediaTacticEnum.Remarketing, label: 'Remarketing', defaults: { marginPct: 50, marginValue: 0 } },
+          { tactic: MediaTacticEnum.Remarketing, label: 'Retargeting', defaults: { marginPct: 50, marginValue: 0 } },
           { tactic: MediaTacticEnum.AdvantagePlus, label: 'Advantage+', defaults: { marginPct: 50, marginValue: 0 } },
         ],
       },
@@ -180,7 +180,7 @@ export const BUDGET_DISTRIBUTION_SCHEMA = [
         label: 'TikTok',
         tactics: [
           { tactic: MediaTacticEnum.Prospecting, label: 'Prospecting', defaults: { marginPct: 50, marginValue: 0 } },
-          { tactic: MediaTacticEnum.Remarketing, label: 'Remarketing', defaults: { marginPct: 50, marginValue: 0 } },
+          { tactic: MediaTacticEnum.Remarketing, label: 'Retargeting', defaults: { marginPct: 50, marginValue: 0 } },
         ],
       },
       {
@@ -188,7 +188,7 @@ export const BUDGET_DISTRIBUTION_SCHEMA = [
         label: 'LinkedIn',
         tactics: [
           { tactic: MediaTacticEnum.Prospecting, label: 'Prospecting', defaults: { marginPct: 50, marginValue: 0 } },
-          { tactic: MediaTacticEnum.Remarketing, label: 'Remarketing', defaults: { marginPct: 50, marginValue: 0 } },
+          { tactic: MediaTacticEnum.Remarketing, label: 'Retargeting', defaults: { marginPct: 50, marginValue: 0 } },
         ],
       },
       {
@@ -196,7 +196,7 @@ export const BUDGET_DISTRIBUTION_SCHEMA = [
         label: 'Pinterest',
         tactics: [
           { tactic: MediaTacticEnum.Prospecting, label: 'Prospecting', defaults: { marginPct: 50, marginValue: 0 } },
-          { tactic: MediaTacticEnum.Remarketing, label: 'Remarketing', defaults: { marginPct: 50, marginValue: 0 } },
+          { tactic: MediaTacticEnum.Remarketing, label: 'Retargeting', defaults: { marginPct: 50, marginValue: 0 } },
         ],
       },
     ],
@@ -210,7 +210,7 @@ export const BUDGET_DISTRIBUTION_SCHEMA = [
         label: 'YouTube',
         tactics: [
           { tactic: MediaTacticEnum.Prospecting, label: 'Prospecting', defaults: { marginPct: 50, marginValue: 0 } },
-          { tactic: MediaTacticEnum.Remarketing, label: 'Remarketing', defaults: { marginPct: 50, marginValue: 0 } },
+          { tactic: MediaTacticEnum.Remarketing, label: 'Retargeting', defaults: { marginPct: 50, marginValue: 0 } },
         ],
       },
     ],

@@ -161,7 +161,7 @@ const buildClosedWonDraft = (year: MediaPlanYear, usCurrentPlanEdit = false): Ca
     // First-level campaign split defaults to Property for the MockStay closed-won create flow
     // (both normal create and current-plan edit). Raw platform.splitBy / PLATFORM_SPLIT_CONFIG
     // data is left untouched so other advertisers/tests keep their own defaults.
-    // The Londoner brief: first-level split = Tactic ('None (By Tactic)'), second level left blank.
+    // Millennium Hotels and Resorts brief: first-level split = Tactic ('None (By Tactic)'), second level left blank.
     const splitBy = getFlowProfile() === 'londoner' ? 'None (By Tactic)' : 'Property'
     return {
       ...platform,
@@ -177,7 +177,7 @@ const buildClosedWonDraft = (year: MediaPlanYear, usCurrentPlanEdit = false): Ca
     if (splitConfig && splitConfig.adGroupDefault) adGroupSplitBy[platform.id] = splitConfig.adGroupDefault
   })
 
-  // The Londoner brief leaves the second-level split blank for every platform.
+  // Millennium Hotels and Resorts brief leaves the second-level split blank for every platform.
   if (getFlowProfile() === 'londoner') {
     Object.keys(adGroupSplitBy).forEach(platformId => delete adGroupSplitBy[platformId])
     return { ...draft, adGroupSplitBy }
@@ -893,7 +893,7 @@ export const confirmUsPushCleanup = () => {
 }
 
 export const showClosedWonPlanPromptSuggestions = () => {
-  // The closed-won notification is The Londoner's: run the Max flow with its brief.
+  // The closed-won notification is Millennium Hotels and Resorts': run the Max flow with its brief.
   setFlowAdvertiserName(LONDONER.name, LONDONER.bpid)
   clearFlowTimers()
   clearWorkspaceTimer()

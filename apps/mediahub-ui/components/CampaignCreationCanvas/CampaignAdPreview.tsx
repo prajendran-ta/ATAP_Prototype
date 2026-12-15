@@ -56,7 +56,7 @@ export const ScaledBanner: React.FC<{ banner: DisplayBanner; boxHeight?: number;
   return (
     <Styled.BannerFrameBox ref={boxRef} style={{ height }} data-testid={`banner-frame-${banner.id}`}>
       <iframe
-        title={`The Londoner ${banner.size} banner`}
+        title={`Millennium Hotels and Resorts ${banner.size} banner`}
         src={banner.path}
         width={banner.width}
         height={banner.height}

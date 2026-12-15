@@ -36,37 +36,37 @@ export const MOCK_RULES: MockRule[] = [
   { id: 'rule-006', ruleName: 'Conference & Meeting Planners', travelIntentCategory: 'TRAIN', usedInAudiences: 2 },
   { id: 'rule-007', ruleName: 'Frequent Business Extenders', travelIntentCategory: 'CAR_RENTAL', usedInAudiences: 0 },
   { id: 'rule-008', ruleName: 'Beach Resort Explorers', travelIntentCategory: 'CRUISE', usedInAudiences: 6 },
-  // The Londoner Hotel rules. usedInAudiences matches the Londoner audiences (aud-ln001..007) that reference them.
+  // Millennium Hotels and Resorts rules. usedInAudiences matches the Londoner audiences (aud-ln001..007) that reference them.
   {
     id: 'rule-009',
-    ruleName: 'London Weekend Breakers',
+    ruleName: 'UK Travellers to Singapore',
     travelIntentCategory: 'DESTINATION',
     usedInAudiences: 2, // aud-ln001, aud-ln003
     criteriaRows: [
       { id: 'rule-009-c1', type: 'ENGAGEMENT_ACTIVITY', values: ['SEARCHED'] },
-      { id: 'rule-009-c2', type: 'DESTINATION', values: ['LONDON'] },
-      { id: 'rule-009-c3', type: 'DURATION_OF_STAY', values: [], operator: 'LTE', numberValue: 3 },
+      { id: 'rule-009-c2', type: 'ORIGIN', values: ['UNITED_KINGDOM'] },
+      { id: 'rule-009-c3', type: 'DESTINATION', values: ['SINGAPORE'] },
     ],
   },
   {
     id: 'rule-010',
-    ruleName: 'Business Travellers - Central London',
+    ruleName: 'UK Business Travellers - Singapore',
     travelIntentCategory: 'HOTEL',
     usedInAudiences: 1, // aud-ln005
     criteriaRows: [
-      { id: 'rule-010-c1', type: 'DESTINATION', values: ['LONDON'] },
+      { id: 'rule-010-c1', type: 'DESTINATION', values: ['SINGAPORE'] },
       { id: 'rule-010-c2', type: 'ENGAGEMENT_ACTIVITY', values: ['SEARCHED', 'VISITED'] },
       { id: 'rule-010-c3', type: 'NUMBER_OF_PASSENGERS', values: [], operator: 'EQ', numberValue: 1 },
     ],
   },
   {
     id: 'rule-011',
-    ruleName: 'US & Gulf Luxury Long-Haul Visitors',
+    ruleName: 'UK Luxury Long-Haul Travellers',
     travelIntentCategory: 'ALL',
     usedInAudiences: 1, // aud-ln004
     criteriaRows: [
-      { id: 'rule-011-c1', type: 'ORIGIN', values: ['UNITED_STATES', 'UNITED_ARAB_EMIRATES', 'SAUDI_ARABIA', 'QATAR'] },
-      { id: 'rule-011-c2', type: 'DESTINATION', values: ['LONDON'] },
+      { id: 'rule-011-c1', type: 'ORIGIN', values: ['UNITED_KINGDOM'] },
+      { id: 'rule-011-c2', type: 'DESTINATION', values: ['SINGAPORE'] },
       { id: 'rule-011-c3', type: 'DURATION_OF_STAY', values: [], operator: 'GTE', numberValue: 4 },
     ],
   },
@@ -79,12 +79,12 @@ export const MOCK_RULES: MockRule[] = [
   },
   {
     id: 'rule-013',
-    ruleName: 'Afternoon Tea & Theatre Package Seekers',
+    ruleName: 'Singapore Stopover & Package Seekers',
     travelIntentCategory: 'PACKAGE',
     usedInAudiences: 1, // aud-ln003
     criteriaRows: [
       { id: 'rule-013-c1', type: 'ENGAGEMENT_ACTIVITY', values: ['SEARCHED'] },
-      { id: 'rule-013-c2', type: 'DESTINATION', values: ['LONDON'] },
+      { id: 'rule-013-c2', type: 'DESTINATION', values: ['SINGAPORE'] },
       { id: 'rule-013-c3', type: 'NUMBER_OF_PASSENGERS', values: [], operator: 'GTE', numberValue: 2 },
     ],
   },

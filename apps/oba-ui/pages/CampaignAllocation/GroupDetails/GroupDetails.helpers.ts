@@ -20,7 +20,7 @@ export const tacticOptions: { label: string; value: TacticEnum }[] = [
   { label: 'DemandGen', value: TacticEnum.DemandGen },
   { label: 'Pmax', value: TacticEnum.Pmax },
   { label: 'Prospecting', value: TacticEnum.Prospecting },
-  { label: 'Remarketing', value: TacticEnum.Remarketing },
+  { label: 'Retargeting', value: TacticEnum.Remarketing },
 ]
 
 export const channelTacticMapping: Partial<Record<ChannelEnum, TacticEnum[]>> = {

@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { Breadcrumb, Button, Checkbox, DropdownMenu, Icon, IconButton, Select, ToggleTab, colors } from '@amadeus/react-design-factory'
+import {
+  Badge,
+  Breadcrumb,
+  Button,
+  Checkbox,
+  DropdownMenu,
+  Icon,
+  IconButton,
+  SegmentedProgress,
+  Select,
+  ToggleTab,
+  colors,
+} from '@amadeus/react-design-factory'
 import type { ColumnType, TablePaginationConfig } from 'antd/es/table'
 import type { SegmentedValue } from 'antd/es/segmented'
 import type { ItemType } from 'antd/es/menu/interface'
@@ -46,8 +58,6 @@ import {
   StatusIconButton,
   StatusIconDisabled,
   MultiAdvertiser,
-  PlatformChip,
-  EntityChip,
   RunStatusDot,
   CampaignNameCell,
   CampaignNameLink,
@@ -61,7 +71,7 @@ function asArray(value: FilterValue | undefined): string[] {
   return []
 }
 
-// The Londoner's showcase campaigns (its unmapped rows + the two mapped Bing search campaigns) lead
+// Millennium Hotels and Resorts' showcase campaigns (its unmapped rows + the two mapped Bing search campaigns) lead
 // the combined list, ordered by platform: SA360, Amadeus DSP, DV360, DerbySoft, WIHP.
 const LONDONER_FIRST_PAGE_MAPPED = new Set(['mapped-cm-ln001', 'mapped-cm-ln002'])
 const FIRST_PAGE_PLATFORM_ORDER = ['SA360', 'Amadeus DSP', 'DV360', 'DerbySoft', 'WIHP']
@@ -267,7 +277,7 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
     // Read-only users see status only — the icon is never a button (no mapping/edit).
     if (isReadOnly) {
       const glyph = mapped ? 'checkCircleSolid' : info?.kind === 'unavailable' ? 'banSolid' : 'timesCircleSolid'
-      const color = mapped ? colors.forest_60 : info ? colors.cloud_50 : colors.crimson_60
+      const color = mapped ? colors.forest_70 : info ? colors.cloud_50 : colors.crimson_60
       const state2 = mapped ? 'Mapped' : info ? info.reason : 'Unmapped'
       return (
         <Tooltip title={`${label}: ${state2}`}>
@@ -317,7 +327,7 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
         >
           <Icon
             name={mapped ? 'checkCircleSolid' : 'timesCircleSolid'}
-            color={mapped ? colors.forest_60 : colors.crimson_60}
+            color={mapped ? colors.forest_70 : colors.crimson_60}
             width={18}
             height={18}
           />
@@ -455,7 +465,7 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
 
   // Icon + color for each status (same vocabulary as the cells; solid glyphs).
   const STATUS_META: Record<ColStatus, { icon: 'checkCircleSolid' | 'timesCircleSolid' | 'exclamationTriangleSolid' | 'banSolid'; color: string; label: string }> = {
-    mapped: { icon: 'checkCircleSolid', color: colors.forest_60, label: 'Mapped' },
+    mapped: { icon: 'checkCircleSolid', color: colors.forest_70, label: 'Mapped' },
     unmapped: { icon: 'timesCircleSolid', color: colors.crimson_60, label: 'Unmapped' },
     warning: { icon: 'exclamationTriangleSolid', color: colors.pumpkin_60, label: 'Multiple advertisers' },
     blocked: { icon: 'banSolid', color: colors.cloud_50, label: 'Blocked / N/A' },
@@ -668,13 +678,22 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
             <span style={{ fontSize: 14, fontWeight: 500, color: colors.cloud_100, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{d.label} Mapping</span>
             <span style={{ fontSize: 12, color: colors.cloud_80, whiteSpace: 'nowrap' }}>{d.pct}% mapped</span>
           </div>
-          <div style={{ display: 'flex', height: 6, borderRadius: 3, overflow: 'hidden', background: colors.cloud_20, marginBottom: 8 }}>
-            {d.mapped > 0 && <div style={{ flex: d.mapped, background: colors.forest_60 }} />}
-            {d.unmapped > 0 && <div style={{ flex: d.unmapped, background: colors.crimson_60 }} />}
+          {/* Thicker bar in the same green / red as the status icons. A dark marker shows where the mapped (green) part
+              ends, so the split does not rely on colour alone. Announced as a progress bar. */}
+          <div style={{ marginBottom: 4 }}>
+            <SegmentedProgress
+              segments={[
+                { value: d.mapped, color: colors.forest_70 },
+                { value: d.unmapped, color: colors.crimson_60 },
+              ]}
+              percent={d.pct}
+              ariaLabel={`${d.label} mapping: ${d.pct}% mapped, ${d.mapped} mapped, ${d.unmapped} unmapped`}
+              markerColor={colors.forest_90}
+            />
           </div>
           <div style={{ display: 'flex', gap: 12, fontSize: 12, color: colors.cloud_80 }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <Icon name='checkCircle' width={12} height={12} color={colors.forest_60} /> {d.mapped}
+              <Icon name='checkCircle' width={12} height={12} color={colors.forest_70} /> {d.mapped}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               <Icon name='timesCircle' width={12} height={12} color={colors.crimson_60} /> {d.unmapped}
@@ -689,7 +708,7 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
   const statusLabel = sentenceStatus === 'mapped' ? 'Mapped' : sentenceStatus === 'unmapped' ? 'Unmapped' : 'All'
   const statusIcon =
     sentenceStatus === 'mapped' ? (
-      <Icon name='checkCircle' width={12} height={12} color={colors.forest_60} />
+      <Icon name='checkCircle' width={12} height={12} color={colors.forest_70} />
     ) : sentenceStatus === 'unmapped' ? (
       <Icon name='timesCircle' width={12} height={12} color={colors.crimson_60} />
     ) : null
@@ -722,7 +741,7 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
             {([
               { key: 'all' as SentenceStatus, label: 'All', icon: null },
               { key: 'unmapped' as SentenceStatus, label: 'Unmapped', icon: <Icon name='timesCircle' width={12} height={12} color={colors.crimson_60} /> },
-              { key: 'mapped' as SentenceStatus, label: 'Mapped', icon: <Icon name='checkCircle' width={12} height={12} color={colors.forest_60} /> },
+              { key: 'mapped' as SentenceStatus, label: 'Mapped', icon: <Icon name='checkCircle' width={12} height={12} color={colors.forest_70} /> },
             ]).map(opt => (
               <button
                 key={opt.key}
@@ -903,25 +922,27 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
       </div>
     ) : null
 
-  // Per-platform solid-chip color (uses exported DF palette keys; fg chosen for contrast).
-  const platformChipColor = (platform: string): { bg: string; fg: string } => {
+  // Per-platform DF Badge colours. Every text colour meets WCAG AA (4.5:1): `fg` is the text on the solid chip
+  // (bg), `text` the text of the outlined chip on white (bg, unless bg itself is too light).
+  const platformChipColor = (platform: string): { bg: string; fg: string; text: string } => {
+    const chip = (bg: string, fg: string = colors.cloud_0, text: string = bg) => ({ bg, fg, text })
     switch (platform) {
       case 'SA360':
-        return { bg: colors.sky_60, fg: colors.cloud_0 }
+        return chip(colors.sky_60)
       case 'CM360':
-        return { bg: colors.violet_60, fg: colors.cloud_0 }
+        return chip(colors.violet_60)
       case 'Meta':
-        return { bg: colors.sky_80, fg: colors.cloud_0 }
+        return chip(colors.sky_80)
       case 'Amadeus DSP':
-        return { bg: colors.crimson_70, fg: colors.cloud_0 }
+        return chip(colors.crimson_70)
       case 'DV360':
-        return { bg: colors.canary_70, fg: colors.cloud_100 }
+        return chip(colors.canary_70, colors.cloud_100, colors.cloud_100)
       case 'DerbySoft':
-        return { bg: colors.forest_70, fg: colors.cloud_0 }
+        return chip(colors.forest_90)
       case 'WIHP':
-        return { bg: colors.pumpkin_60, fg: colors.cloud_0 }
+        return chip(colors.pumpkin_70)
       default:
-        return { bg: colors.cloud_80, fg: colors.cloud_0 }
+        return chip(colors.cloud_80)
     }
   }
 
@@ -936,7 +957,14 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
       render: (platform: string, record: UnmappedCampaign) => {
         if (record.rowLevel === 'adset') return null // child rows don't repeat the platform
         const col = platformChipColor(platform)
-        return <PlatformChip bg={col.bg} fg={col.fg}>{platformLabel(platform)}</PlatformChip>
+        return (
+          <Badge
+            variant='solid'
+            color={col.bg}
+            content={platformLabel(platform)}
+            style={{ fontSize: 14, lineHeight: 1.4, color: col.fg }}
+          />
+        )
       },
     },
     {
@@ -1023,7 +1051,14 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
             : record.platform === 'Meta'
               ? 'Campaign'
               : mappingUnitName(record.platform)
-        return <EntityChip chipColor={platformChipColor(record.platform).bg}>{entity}</EntityChip>
+        const col = platformChipColor(record.platform)
+        return (
+          <Badge
+            color={col.bg}
+            content={entity}
+            style={{ fontSize: 14, fontWeight: 400, lineHeight: 1.4, padding: '2px 10px', color: col.text }}
+          />
+        )
       },
     },
     {
@@ -1080,7 +1115,7 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
           return (
             <Tooltip title={`OBA Mapping: ${mapped ? 'Mapped' : 'Unmapped'}`}>
               <StatusIconDisabled aria-label={`OBA Mapping: ${mapped ? 'Mapped' : 'Unmapped'}`}>
-                <Icon name={mapped ? 'checkCircleSolid' : 'timesCircleSolid'} color={mapped ? colors.forest_60 : colors.crimson_60} width={18} height={18} />
+                <Icon name={mapped ? 'checkCircleSolid' : 'timesCircleSolid'} color={mapped ? colors.forest_70 : colors.crimson_60} width={18} height={18} />
               </StatusIconDisabled>
             </Tooltip>
           )
@@ -1092,7 +1127,7 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
               aria-label={`${mapped ? 'Edit' : 'Add'} OBA Mapping for ${record.externalCampaignName}`}
               onClick={() => openMapping(record, 'oba')}
             >
-              <Icon name={mapped ? 'checkCircleSolid' : 'timesCircleSolid'} color={mapped ? colors.forest_60 : colors.crimson_60} width={18} height={18} />
+              <Icon name={mapped ? 'checkCircleSolid' : 'timesCircleSolid'} color={mapped ? colors.forest_70 : colors.crimson_60} width={18} height={18} />
             </StatusIconButton>
           </Tooltip>
         )
@@ -1525,7 +1560,7 @@ function UnmappedCampaignsPage({ mode = 'unmapped', advertiserBid }: CampaignsLi
     // otherwise preserved (stable sort).
     const ordered = filtered
       .map((c, i) => ({ c, i }))
-      // The Londoner Hotel (followed demo advertiser) always sits at the top.
+      // Millennium Hotels and Resorts (followed demo advertiser) always sits at the top.
       .sort(
         (a, b) =>
           Number(!!a.c.ignored) - Number(!!b.c.ignored) ||

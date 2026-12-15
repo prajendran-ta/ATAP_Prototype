@@ -98,33 +98,6 @@ export const MultiAdvertiser = styled.span`
   color: ${colors.cloud_70};
 `
 
-// Platform cell rendered as a SOLID chip; color varies per platform (bg/fg passed in).
-export const PlatformChip = styled.span<{ bg: string; fg: string }>`
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 10px;
-  border-radius: 9999px;
-  font-size: 14px;
-  line-height: 1.4;
-  background: ${({ bg }) => bg};
-  color: ${({ fg }) => fg};
-  white-space: nowrap;
-`
-
-// Mapping Entity cell rendered as an OUTLINE chip; color matches its row's platform chip.
-export const EntityChip = styled.span<{ chipColor: string }>`
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 10px;
-  border-radius: 9999px;
-  font-size: 14px;
-  line-height: 1.4;
-  background: ${colors.cloud_0};
-  color: ${({ chipColor }) => chipColor};
-  border: 1px solid ${({ chipColor }) => chipColor};
-  white-space: nowrap;
-`
-
 // Campaign name in the table: a link that opens the campaign summary drawer.
 export const CampaignNameLink = styled.button`
   display: block;

@@ -21,8 +21,8 @@ const AVAILABLE_FILES = [
   { label: 'Derby Hoteles Customer List', value: 'derby-hoteles-customer-list' },
   { label: 'Derby Hoteles Loyalty Members', value: 'derby-hoteles-loyalty-members' },
   { label: 'Derby Hoteles Website Visitors', value: 'derby-hoteles-website-visitors' },
-  { label: 'Londoner Loyalty Members', value: 'londoner-loyalty-members' },
-  { label: 'Londoner Past Guests (CRM)', value: 'londoner-past-guests-crm' },
+  { label: 'Millennium Loyalty Members', value: 'londoner-loyalty-members' },
+  { label: 'Millennium Past Guests (CRM)', value: 'londoner-past-guests-crm' },
   // One first-party loyalty file per demo advertiser (ids match the FILE audiences in mockAudiences.ts).
   ...DEMO_ADVERTISERS.map(adv => ({ label: `${adv.campaignPrefix} Loyalty Members`, value: `${adv.key}-loyalty-members` })),
 ]

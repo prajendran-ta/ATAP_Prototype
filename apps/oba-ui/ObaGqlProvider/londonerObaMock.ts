@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
- * The Londoner Hotel — OBA (Omnichannel Budget Allocation) mock data.
+ * Millennium Hotels and Resorts — OBA (Omnichannel Budget Allocation) mock data.
  *
  * Two plans (same group structure), served by `obaMockLink` without touching the backend:
- *  - "The Londoner Hotel OBA 2027" (Scheduled, 2027-01-01..2027-12-31) — cross-module plan, matches
+ *  - "Millennium Hotels and Resorts OBA 2027" (Scheduled, 2027-01-01..2027-12-31) — cross-module plan, matches
  *    the Media Plan period; nothing is spent yet (all months are in the future).
- *  - "The Londoner Hotel OBA 2026" (Live, 2026-01-01..2026-12-31) — carries spend history so the
+ *  - "Millennium Hotels and Resorts OBA 2026" (Live, 2026-01-01..2026-12-31) — carries spend history so the
  *    Details / Budget Distribution screens have realistic numbers.
  *
  * Money is Int53 CENTS (GBP whole pounds x100). Months are 'YYYY-MM'. Dates are 'YYYY-MM-DD'.
@@ -57,7 +57,7 @@ export const OBA_2026_TOTAL_BUDGET = 420000
 
 export const LONDONER_OBA_PLAN_ID_2027 = '9100771'
 export const LONDONER_OBA_PLAN_ID_2026 = '9100772'
-export const LONDONER_OBA_PLAN_NAME_2026 = 'The Londoner Hotel OBA 2026'
+export const LONDONER_OBA_PLAN_NAME_2026 = 'Millennium Hotels and Resorts OBA 2026'
 export const LONDONER_OBA_PLAN_IDS = [LONDONER_OBA_PLAN_ID_2027, LONDONER_OBA_PLAN_ID_2026]
 export const LONDONER_ADVERTISER_ID = String(LONDONER.advertiserId)
 
@@ -232,7 +232,7 @@ const GROUP_DEFS: GroupDef[] = [
     platform: PLATFORMS.googleAds,
     kpi: KpiEnum.Conversions,
     specs:
-      'Brand protection, non-brand and Performance Max for The Londoner Hotel (London). ' +
+      'Brand protection, non-brand and Performance Max for Millennium Hotels and Resorts (London). ' +
       'Metasearch (GBP 72,000) is billed outside OBA and is not part of this allocation.',
     bundles: [
       { tactic: TacticEnum.Brand, campaigns: [ok('cm-ln001', 25)] },
@@ -268,7 +268,7 @@ const GROUP_DEFS: GroupDef[] = [
     mapping: MappingPlatformEnum.Dv360,
     platform: PLATFORMS.amadeusDsp,
     kpi: KpiEnum.Clicks,
-    specs: 'Prospecting and remarketing display through Amadeus DSP targeting UK and EU leisure travellers.',
+    specs: 'Prospecting and retargeting display through Amadeus DSP targeting UK and EU leisure travellers.',
     bundles: [
       { tactic: TacticEnum.Prospecting, campaigns: [ok('cm-ln009', 50)] },
       {
@@ -295,7 +295,7 @@ const GROUP_DEFS: GroupDef[] = [
     mapping: MappingPlatformEnum.Dv360,
     platform: PLATFORMS.dv360,
     kpi: KpiEnum.Clicks,
-    specs: 'Upper-funnel YouTube video (DV360) with remarketing to engaged viewers.',
+    specs: 'Upper-funnel YouTube video (DV360) with retargeting to engaged viewers.',
     bundles: [
       { tactic: TacticEnum.Prospecting, campaigns: [ok('cm-ln013', 65)] },
       {
@@ -425,10 +425,10 @@ const DEMO_CHANNEL_SPECS: Record<ObaChannelKey, DemoChannelSpec> = {
     platform: PLATFORMS.amadeusDsp,
     kpi: KpiEnum.Clicks,
     bounds: { lower: 85, upper: 115 },
-    specs: 'Prospecting and remarketing display through Amadeus DSP.',
+    specs: 'Prospecting and retargeting display through Amadeus DSP.',
     bundles: [
       [TacticEnum.Prospecting, [['Display_Prospecting_EN', 55]]],
-      [TacticEnum.Remarketing, [['Display_Remarketing_EN', 45]]],
+      [TacticEnum.Remarketing, [['Display_Retargeting_EN', 45]]],
     ],
   },
   video: {
@@ -438,10 +438,10 @@ const DEMO_CHANNEL_SPECS: Record<ObaChannelKey, DemoChannelSpec> = {
     platform: PLATFORMS.dv360,
     kpi: KpiEnum.Clicks,
     bounds: { lower: 80, upper: 120 },
-    specs: 'Upper-funnel YouTube video (DV360) with remarketing to engaged viewers.',
+    specs: 'Upper-funnel YouTube video (DV360) with retargeting to engaged viewers.',
     bundles: [
       [TacticEnum.Prospecting, [['Video_Prospecting_EN', 65]]],
-      [TacticEnum.Remarketing, [['Video_Remarketing_EN', 35]]],
+      [TacticEnum.Remarketing, [['Video_Retargeting_EN', 35]]],
     ],
   },
 }
@@ -452,10 +452,10 @@ const demoStatusFor = (advIndex: number, suffix: string): { status: CampaignStat
   if (kind === 0 && suffix === 'Paid Search_Non-Brand_EN') {
     return { status: CampaignStatusEnum.Warning, message: 'Campaign is limited by the platform daily budget cap' }
   }
-  if (kind === 1 && suffix === 'Display_Remarketing_EN') {
+  if (kind === 1 && suffix === 'Display_Retargeting_EN') {
     return { status: CampaignStatusEnum.Paused, message: 'Recommendation paused' }
   }
-  if (kind === 2 && suffix === 'Display_Remarketing_EN') {
+  if (kind === 2 && suffix === 'Display_Retargeting_EN') {
     return { status: CampaignStatusEnum.Manual, message: 'Budget must be updated manually in Amadeus DSP' }
   }
   return { status: CampaignStatusEnum.Active, message: '' }

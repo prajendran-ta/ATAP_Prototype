@@ -1,6 +1,6 @@
 /**
  * Home dashboard "Advertiser Performance Metrics" data, built from the same advertisers as the rest of the app
- * (The Londoner Hotel first, then shared/demoAdvertisers.ts). Prototype only: the metrics are deterministic mock
+ * (Millennium Hotels and Resorts first, then shared/demoAdvertisers.ts). Prototype only: the metrics are deterministic mock
  * numbers scaled by each advertiser's budget, so the dashboard looks the same on every load.
  */
 import { LONDONER } from '../../shared/londonerHotel'
@@ -78,24 +78,24 @@ const annualSpendUsd = (totalBudget: number, currency: string) => Math.round(tot
 const londoner = buildPerformance('londoner', LONDONER.name, annualSpendUsd(LONDONER.totalBudget, LONDONER.currency))
 const others = DEMO_ADVERTISERS.map(adv => buildPerformance(adv.key, adv.name, annualSpendUsd(adv.totalBudget, adv.currency)))
 
-/** The Londoner always comes first; `limit` counts it. */
+/** Millennium Hotels and Resorts always comes first; `limit` counts it. */
 const londonerFirst = (ranked: AdvertiserPerformance[], limit: number) => [londoner, ...ranked.slice(0, limit - 1)]
 
 const TABLE_SIZE = 10
 
-/** Chart: The Londoner + the 9 biggest spenders. */
+/** Chart: Millennium Hotels and Resorts + the 9 biggest spenders. */
 export const chartAdvertisers = londonerFirst(
   [...others].sort((first, second) => second.profile.spendCurrent - first.profile.spendCurrent),
   TABLE_SIZE,
 )
 
-/** "Needs attention" table: lowest ROAS change first, The Londoner pinned on top. */
+/** "Needs attention" table: lowest ROAS change first, Millennium Hotels and Resorts pinned on top. */
 export const needsAttentionRows = londonerFirst(
   [...others].sort((first, second) => first.row.roas.changePercent - second.row.roas.changePercent),
   TABLE_SIZE,
 ).map(entry => entry.row)
 
-/** "Top spenders" table: highest spend first, The Londoner pinned on top. */
+/** "Top spenders" table: highest spend first, Millennium Hotels and Resorts pinned on top. */
 export const topSpenderRows = londonerFirst(
   [...others].sort((first, second) => second.row.spend.value - first.row.spend.value),
   TABLE_SIZE,

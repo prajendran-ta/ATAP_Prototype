@@ -179,7 +179,7 @@ export function CampaignsTable({ advertiserBid, showBreadcrumb = false }: Campai
         // Solid icons: green check = DWI-confirmed; grey X = saved/awaiting backend; red X = 48h elapsed.
         const cfg =
           status === 'green'
-            ? { name: 'checkCircleSolid' as const, color: colors.forest_60, label: 'Confirmed' }
+            ? { name: 'checkCircleSolid' as const, color: colors.forest_70, label: 'Confirmed' }
             : status === 'red'
               ? { name: 'timesCircleSolid' as const, color: colors.crimson_60, label: 'Not confirmed after 48h' }
               : { name: 'timesCircleSolid' as const, color: colors.cloud_50, label: 'Awaiting backend confirmation' }
@@ -472,7 +472,7 @@ export function CampaignsTable({ advertiserBid, showBreadcrumb = false }: Campai
       return true
     })
 
-    // The Londoner Hotel (followed demo advertiser) always sits at the top.
+    // Millennium Hotels and Resorts (followed demo advertiser) always sits at the top.
     const ordered = londonerFirst(filtered, c => c.advertiserBid === LONDONER.bpid)
     const pageSize = pagination?.pageSize ?? 10
     const current = pagination?.current ?? 1
@@ -591,7 +591,7 @@ export function CampaignsTable({ advertiserBid, showBreadcrumb = false }: Campai
         const status = row.src.mappingStatus
         const cfg =
           status === 'green'
-            ? { name: 'checkCircleSolid' as const, color: colors.forest_60, label: 'Confirmed' }
+            ? { name: 'checkCircleSolid' as const, color: colors.forest_70, label: 'Confirmed' }
             : status === 'red'
               ? { name: 'timesCircleSolid' as const, color: colors.crimson_60, label: 'Not confirmed after 48h' }
               : { name: 'timesCircleSolid' as const, color: colors.cloud_50, label: 'Awaiting backend confirmation' }

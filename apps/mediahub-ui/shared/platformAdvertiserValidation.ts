@@ -15,7 +15,7 @@ const KNOWN_PLATFORM_ADVERTISERS: Record<string, KnownPlatformAdvertiser> = {
   'Google DV360:DV-100001': { id: 'DV-100001', name: 'Derby Hoteles Google DV360' },
   'Google ADS:ADS-100001': { id: 'ADS-100001', name: 'Derby Hoteles Google ADS' },
   'Amadeus DSP:DSP-100001': { id: 'DSP-100001', name: 'Derby Hoteles Amadeus DSP' },
-  // The Londoner Hotel — keys '<Platform>:<id>' derived from the shared mock.
+  // Millennium Hotels and Resorts — keys '<Platform>:<id>' derived from the shared mock.
   ...Object.fromEntries(
     LONDONER_PLATFORM_ADVERTISERS.map(p => [`${p.platform}:${p.advertiserId}`, { id: p.advertiserId, name: p.advertiserName }]),
   ),

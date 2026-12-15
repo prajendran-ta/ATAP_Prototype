@@ -42,7 +42,7 @@ const buildPlanOptions = (bpid: string): PlanOption[] => {
         override: {
           startDate: registry.startDate,
           endDate: registry.endDate,
-          // The Londoner's flow creates Google Ads + Amadeus DSP campaigns only, so the budget being allocated
+          // Millennium Hotels and Resorts' flow creates Google Ads + Amadeus DSP campaigns only, so the budget being allocated
           // is those two channels (the rest of the plan, video and metasearch, is created separately).
           totalBudget:
             bpid === LONDONER.bpid

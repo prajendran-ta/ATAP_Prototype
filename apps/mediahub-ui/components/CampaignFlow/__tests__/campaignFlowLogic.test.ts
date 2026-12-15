@@ -80,21 +80,21 @@ describe('campaignFlowLogic', () => {
   it('normalizes generic platforms with defaults', () => {
     const yandex = byId('yandex')
     expect(yandex.bidding).toEqual(campaignFlowData.genericPlatformDefaults.bidding)
-    expect(byId('spotify').tactics).toEqual(['Prospecting', 'Remarketing'])
+    expect(byId('spotify').tactics).toEqual(['Prospecting', 'Retargeting'])
     expect(byId('meta').splitBy).toBe('None (By Tactic)')
     expect(byId('expedia').splitBy).toBe('None (By Tactic)')
     expect(enabledPlatforms(platforms).map(platform => platform.id)).toEqual(['google-ads', 'bing', 'meta', 'tiktok'])
     expect(recommendedPlatforms(platforms)).toHaveLength(4)
   })
 
-  it('supports Display prospecting and remarketing while keeping DemandGen in Social', () => {
+  it('supports Display prospecting and retargeting while keeping DemandGen in Social', () => {
     const displayPlatforms = platforms.filter(platform => platform.group === 'Display Advertising')
 
-    expect(campaignFlowData.channelTactics['Display Advertising']).toEqual(['Prospecting', 'Remarketing'])
+    expect(campaignFlowData.channelTactics['Display Advertising']).toEqual(['Prospecting', 'Retargeting'])
     expect(displayPlatforms).toHaveLength(6)
-    expect(displayPlatforms.every(platform => tacticsFor(platform).join(', ') === 'Prospecting, Remarketing')).toBe(true)
+    expect(displayPlatforms.every(platform => tacticsFor(platform).join(', ') === 'Prospecting, Retargeting')).toBe(true)
     expect(byId('demandgen').group).toBe('Social')
-    expect(tacticsFor(byId('demandgen'))).toEqual(['Prospecting', 'Remarketing'])
+    expect(tacticsFor(byId('demandgen'))).toEqual(['Prospecting', 'Retargeting'])
   })
 
   it('provides platform-specific matrix choices while retaining current defaults', () => {
@@ -178,12 +178,12 @@ describe('campaignFlowLogic', () => {
     expect(campaignsFor(byId('spotify'), 'Market', ['France', 'Spain'], 'X')).toEqual([
       'HOS_2027_SPOTIFY_PROSPECTING_FRANCE',
       'HOS_2027_SPOTIFY_PROSPECTING_SPAIN',
-      'HOS_2027_SPOTIFY_REMARKETING_FRANCE',
-      'HOS_2027_SPOTIFY_REMARKETING_SPAIN',
+      'HOS_2027_SPOTIFY_RETARGETING_FRANCE',
+      'HOS_2027_SPOTIFY_RETARGETING_SPAIN',
     ])
     expect(campaignsFor(byId('dv360'), 'None (By Tactic)', [], 'Camp')).toEqual([
       'HOS_2027_DV360_PROSPECTING',
-      'HOS_2027_DV360_REMARKETING',
+      'HOS_2027_DV360_RETARGETING',
     ])
   })
 

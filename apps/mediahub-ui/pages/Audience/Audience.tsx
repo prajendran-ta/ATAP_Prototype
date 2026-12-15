@@ -100,7 +100,7 @@ function AudiencePage() {
       || audienceAdvertiser === String(advertiser.advertiserId).toLowerCase()
     ))
   }
-  // The Londoner Hotel (followed demo advertiser) always sits at the top.
+  // Millennium Hotels and Resorts (followed demo advertiser) always sits at the top.
   const visibleAudiences = londonerFirst(
     showMyAudiences ? audiences.filter(isFollowedAdvertiser) : audiences,
     audience => isLondonerAdvertiser(audience.advertiser),

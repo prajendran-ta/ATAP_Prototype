@@ -61,7 +61,8 @@ const config: WebpackConfiguration = {
       // apiConfig reads this on localhost; `process` does not exist in the browser.
       'process.env.REACT_APP_LOCAL_ENV': JSON.stringify('staging-1'),
     }),
-    // HTML5 banners (public/creatives) and the preview-page images (public/Images) are not webpack modules:
+    // HTML5 banners (public/creatives), the preview-page images (public/Images) and the Millennium paid search
+    // creatives (public/Millenum) are not webpack modules:
     // copy them into the production build. The dev server serves public/ directly.
     ...(isProd
       ? [
@@ -69,7 +70,7 @@ const config: WebpackConfiguration = {
             apply: (compiler: Compiler) => {
               compiler.hooks.afterEmit.tap('CopyPublicAssets', () => {
                 const outDir = compiler.options.output.path ?? path.resolve(__dirname, 'build')
-                ;['creatives', 'Images'].forEach(dir => {
+                ;['creatives', 'Images', 'Millenum'].forEach(dir => {
                   const from = path.resolve(__dirname, 'public', dir)
                   if (fs.existsSync(from)) fs.cpSync(from, path.join(outDir, dir), { recursive: true })
                 })

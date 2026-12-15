@@ -4,7 +4,7 @@ import { ScaledBanner } from '../../components/CampaignCreationCanvas/CampaignAd
 import * as Styled from './PublisherPreviewPage.styled'
 import { StoryImage } from './StoryImage'
 
-// A news-homepage mock for previewing The Londoner display banners in context.
+// A news-homepage mock for previewing Millennium Hotels and Resorts display banners in context.
 // Headlines are original placeholders; branding is deliberately generic.
 
 const NAV = ['Home', 'News', 'Sport', 'Business', 'Innovation', 'Culture', 'Arts', 'Travel', 'Earth', 'Video', 'Live']

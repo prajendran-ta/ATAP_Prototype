@@ -6,7 +6,7 @@ import { getMockSalesforcePlanForAdvertiser } from '@mediahub/mediaplanner-ui/pa
 import { getPlansForAdvertiser } from '@mediahub/oba-ui/ObaGqlProvider/londonerObaMock'
 
 /**
- * Advertiser Details > Media Plans / OBA tabs for the demo advertisers (The Londoner Hotel and the
+ * Advertiser Details > Media Plans / OBA tabs for the demo advertisers (Millennium Hotels and Resorts and the
  * 10 in demoAdvertisers.ts), looked up by BPID. These tabs are disabled for every other advertiser
  * (no backend summary data exists for them).
  * Both read the SAME mock fixtures as the Media Planner / OBA modules so the numbers agree.
@@ -43,7 +43,7 @@ const linkButton = (id: string, label: string, href: string) => (
   </Button>
 )
 
-/** True when the BPID is The Londoner Hotel or one of the 19 demo advertisers. */
+/** True when the BPID is Millennium Hotels and Resorts or one of the 19 demo advertisers. */
 export const isDemoBpid = (bpid: string | undefined): boolean =>
   !!bpid && (bpid === LONDONER.bpid || !!getDemoAdvertiserByBpid(bpid))
 

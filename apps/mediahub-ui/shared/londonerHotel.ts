@@ -1,5 +1,5 @@
 /**
- * The Londoner Hotel — single source of truth for the demo advertiser's mock data.
+ * Millennium Hotels and Resorts — single source of truth for the demo advertiser's mock data.
  *
  * The prototype has no shared mock layer: the Advertisers list/details and OBA read from live
  * GraphQL, while Campaign Setup, Media Planner and Audience use hand-authored mocks. Every
@@ -16,9 +16,9 @@ export const LONDONER = {
   /** Backend-style numeric advertiser id (kept far from real ids to avoid collisions). */
   advertiserId: 910077,
   bpid: 'BP-910077',
-  name: 'The Londoner Hotel',
+  name: 'Millennium Hotels and Resorts',
   /** "Name (BPID)" label form used by Audience / Media Planner tables. */
-  label: 'The Londoner Hotel (BP-910077)',
+  label: 'Millennium Hotels and Resorts (BP-910077)',
   status: 'ACTIVE',
   advertiserTypes: 'HOTEL',
   currency: 'GBP',
@@ -34,14 +34,14 @@ export const LONDONER = {
   bid: '910077',
   opportunityId: 'OPP-910077',
   proposalId: 'PROP-910077',
-  shipTo: 'The Londoner Hotel',
+  shipTo: 'Millennium Hotels and Resorts',
 } as const
 
 /** Names that must read identically across modules. */
 export const LONDONER_NAMES = {
-  mediaPlan: 'The Londoner Hotel — 2027',
-  obaPlan: 'The Londoner Hotel OBA 2027',
-  campaignPrefix: 'The Londoner',
+  mediaPlan: 'Millennium Hotels and Resorts — 2027',
+  obaPlan: 'Millennium Hotels and Resorts OBA 2027',
+  campaignPrefix: 'Millennium Hotels and Resorts',
 } as const
 
 export type LondonerChannelKey = 'paidSearch' | 'display' | 'video' | 'metasearch'
@@ -114,32 +114,32 @@ export interface LondonerPlatformAdvertiser {
 }
 
 export const LONDONER_PLATFORM_ADVERTISERS: LondonerPlatformAdvertiser[] = [
-  { id: 'londoner-platform-ads', platform: 'Google ADS', advertiserName: 'The Londoner Hotel Google ADS', advertiserId: 'ADS-910077', connected: true },
-  { id: 'londoner-platform-dsp', platform: 'Amadeus DSP', advertiserName: 'The Londoner Hotel Amadeus DSP', advertiserId: 'DSP-910077', connected: true },
-  { id: 'londoner-platform-dv360', platform: 'Google DV360', advertiserName: 'The Londoner Hotel Google DV360', advertiserId: 'DV-910077', connected: true },
-  { id: 'londoner-platform-derbysoft', platform: 'Derbysoft', advertiserName: 'The Londoner Hotel Derbysoft', advertiserId: 'DS-910077', connected: true },
-  { id: 'londoner-platform-whip', platform: 'WHIP', advertiserName: 'The Londoner Hotel WHIP', advertiserId: 'WHIP-910077', connected: true },
+  { id: 'londoner-platform-ads', platform: 'Google ADS', advertiserName: 'Millennium Hotels and Resorts Google ADS', advertiserId: 'ADS-910077', connected: true },
+  { id: 'londoner-platform-dsp', platform: 'Amadeus DSP', advertiserName: 'Millennium Hotels and Resorts Amadeus DSP', advertiserId: 'DSP-910077', connected: true },
+  { id: 'londoner-platform-dv360', platform: 'Google DV360', advertiserName: 'Millennium Hotels and Resorts Google DV360', advertiserId: 'DV-910077', connected: true },
+  { id: 'londoner-platform-derbysoft', platform: 'Derbysoft', advertiserName: 'Millennium Hotels and Resorts Derbysoft', advertiserId: 'DS-910077', connected: true },
+  { id: 'londoner-platform-whip', platform: 'WHIP', advertiserName: 'Millennium Hotels and Resorts WHIP', advertiserId: 'WHIP-910077', connected: true },
 ]
 
 /** External (platform-side) advertiser ids used by Campaign Setup rows. */
 export const LONDONER_EXTERNAL_ADVERTISERS = {
-  SA360: { id: '8100771', name: 'The Londoner Hotel' },
-  'Amadeus DSP': { id: '8100772', name: 'The Londoner Hotel' },
-  DV360: { id: '8100773', name: 'The Londoner Hotel' },
-  DerbySoft: { id: '8100774', name: 'The Londoner Hotel' },
-  WIHP: { id: '8100775', name: 'The Londoner Hotel' },
+  SA360: { id: '8100771', name: 'Millennium Hotels and Resorts' },
+  'Amadeus DSP': { id: '8100772', name: 'Millennium Hotels and Resorts' },
+  DV360: { id: '8100773', name: 'Millennium Hotels and Resorts' },
+  DerbySoft: { id: '8100774', name: 'Millennium Hotels and Resorts' },
+  WIHP: { id: '8100775', name: 'Millennium Hotels and Resorts' },
 } as const
 
 /** Advertiser-level reporting labels (Custom 1/2/3) for Campaign Setup. */
 export const LONDONER_REPORTING = { custom1: 'Market', custom2: 'Campaign Objective', custom3: 'Fiscal Year' } as const
 
-/** `items` with The Londoner's entries first (the order is otherwise unchanged): it is always on top. */
+/** `items` with Millennium Hotels and Resorts' entries first (the order is otherwise unchanged): it is always on top. */
 export const londonerFirst = <T>(items: T[], isLondoner: (item: T) => boolean): T[] => [
   ...items.filter(isLondoner),
   ...items.filter(item => !isLondoner(item)),
 ]
 
-/** True when an advertiser name / BPID / id string refers to The Londoner Hotel. */
+/** True when an advertiser name / BPID / id string refers to Millennium Hotels and Resorts. */
 export function isLondonerAdvertiser(value: string | number | undefined | null): boolean {
   if (value === undefined || value === null) return false
   const v = String(value).trim().toLowerCase()
@@ -158,10 +158,9 @@ export function isLondonerAdvertiser(value: string | number | undefined | null):
 export function londonerCampaignCustoms(
   tactic: string,
   subType: string,
-  language = 'EN',
 ): { custom1: string; custom2: string; custom3: string } {
-  // Market (Custom 1) follows the targeted language: FR -> France, DE -> Germany, otherwise UK.
-  const market = language === 'FR' ? 'FR' : language === 'DE' ? 'DE' : 'UK'
+  // Market (Custom 1): every campaign targets UK travellers (English and French creatives alike).
+  const market = 'UK'
   const objective =
     tactic === 'Display' && subType === 'Always-on'
       ? 'Consideration'

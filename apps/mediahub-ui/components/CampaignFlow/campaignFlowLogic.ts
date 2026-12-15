@@ -286,8 +286,8 @@ export type StructureChannelSection = {
 // column labelled with the channel name.
 const STRUCTURE_TACTIC_COLUMNS: Record<string, string[]> = {
   'Paid Search': ['Brand', 'Generic', 'Pmax'],
-  'Display Advertising': ['Prospecting', 'Remarketing'],
-  Social: ['Prospecting', 'Remarketing'],
+  'Display Advertising': ['Prospecting', 'Retargeting'],
+  Social: ['Prospecting', 'Retargeting'],
 }
 
 // Builds the pivoted campaign-structure view: channels as sections, platforms as rows with a 2026

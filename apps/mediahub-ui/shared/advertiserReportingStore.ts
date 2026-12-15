@@ -39,7 +39,7 @@ export function getAdvertiserReporting(advertiserId?: string | number): Advertis
 const SEED: Record<string, AdvertiserReporting> = {
   // All demo advertisers from the registry; each carries its own reporting labels.
   ...Object.fromEntries(DEMO_ADVERTISERS.map(a => [a.bpid, { ...a.reporting }])),
-  [LONDONER.bpid]: { ...LONDONER_REPORTING }, // The Londoner Hotel
+  [LONDONER.bpid]: { ...LONDONER_REPORTING }, // Millennium Hotels and Resorts
 }
 
 let seeded = false

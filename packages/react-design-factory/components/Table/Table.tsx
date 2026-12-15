@@ -143,12 +143,12 @@ const Table = <T extends object = {}, ExpandableItemType extends object = object
                   ),
               }
             : {
-                // Tree data (rows with a `children` array): render a caret toggle; other rows get
-                // a blank spacer so columns stay aligned. (No-op for tables without children.)
+                // Tree data (rows with a `children` array): render a caret toggle; other rows get no
+                // spacer, so their first cell lines up with the column header. (No-op for tables without children.)
                 expandIcon: ({ record, expanded, onExpand }) => {
                   const hasChildren = Array.isArray((record as { children?: unknown[] }).children)
                     && ((record as { children?: unknown[] }).children?.length ?? 0) > 0
-                  if (!hasChildren) return <span style={{ display: 'inline-block', width: 28 }} />
+                  if (!hasChildren) return null
                   return (
                     <Styled.IconButton
                       {...(cellsIdPrefix && { id: `${cellsIdPrefix}-${record[rowKey as keyof T]}-expand-btn` })}
