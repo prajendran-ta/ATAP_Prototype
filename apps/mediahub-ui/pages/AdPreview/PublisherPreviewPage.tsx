@@ -114,16 +114,21 @@ const MOST_READ = [
   'The humble bread making a comeback',
 ]
 
-const banner = (size: string) => LONDONER_BANNERS.find(item => item.size === size)
+// Millennium banners (campaign creatives) for the top ad; the older Londoner banners fill the sidebar slots.
+const millenniumBanner = (size: string) => LONDONER_BANNERS.find(item => item.size === size)
+const londonerBanner = (size: string) => {
+  const item = millenniumBanner(size)
+  return item && { ...item, path: `/creatives/londoner/${size}/index.html` }
+}
 
-const Ad: React.FC<{ size: string; center?: boolean }> = ({ size, center }) => {
-  const item = banner(size)
+const Ad: React.FC<{ size: string; center?: boolean; londoner?: boolean }> = ({ size, center, londoner }) => {
+  const item = londoner ? londonerBanner(size) : millenniumBanner(size)
   if (!item) return null
   return (
     <Styled.AdSlot $center={center} role='complementary' aria-label='Advertisement'>
       <Styled.AdLabel>Advertisement</Styled.AdLabel>
       <Styled.AdBox $width={item.width}>
-        <ScaledBanner banner={item} interactive />
+        <ScaledBanner banner={item} interactive title={londoner ? `The Londoner ${size} banner` : undefined} />
       </Styled.AdBox>
     </Styled.AdSlot>
   )
@@ -232,14 +237,14 @@ const PublisherPreviewPage: React.FC = () => {
             </Styled.AudioRow>
           </div>
           <Styled.Rail>
-            <Ad size='300x250' />
+            <Ad size='300x250' londoner />
             <Styled.SectionTitle>Most read</Styled.SectionTitle>
             <Styled.MostRead>
               {MOST_READ.map(title => (
                 <li key={title}>{title}</li>
               ))}
             </Styled.MostRead>
-            <Ad size='300x600' />
+            <Ad size='300x600' londoner />
           </Styled.Rail>
         </Styled.Grid>
       </Styled.Container>

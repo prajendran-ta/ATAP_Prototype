@@ -33,11 +33,12 @@ const SEARCH_LABELS: Record<string, { sponsored: string; readMore: string }> = {
  * fitted inside a fixed-height box (thumbnails); without it, it fills the available width (preview).
  * The banners load Google's DV360 Enabler / GSAP from the internet, so they animate when online.
  */
-export const ScaledBanner: React.FC<{ banner: DisplayBanner; boxHeight?: number; interactive?: boolean }> = ({
-  banner,
-  boxHeight,
-  interactive = false,
-}) => {
+export const ScaledBanner: React.FC<{
+  banner: DisplayBanner
+  boxHeight?: number
+  interactive?: boolean
+  title?: string
+}> = ({ banner, boxHeight, interactive = false, title }) => {
   const boxRef = useRef<HTMLDivElement | null>(null)
   const [width, setWidth] = useState(0)
   useEffect(() => {
@@ -56,7 +57,7 @@ export const ScaledBanner: React.FC<{ banner: DisplayBanner; boxHeight?: number;
   return (
     <Styled.BannerFrameBox ref={boxRef} style={{ height }} data-testid={`banner-frame-${banner.id}`}>
       <iframe
-        title={`Millennium Hotels and Resorts ${banner.size} banner`}
+        title={title ?? `Millennium Hotels and Resorts ${banner.size} banner`}
         src={banner.path}
         width={banner.width}
         height={banner.height}
