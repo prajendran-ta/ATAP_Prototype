@@ -54,6 +54,11 @@ export const MastheadInner = styled.div`
   max-width: 1200px;
   margin: 0 auto;
   padding: 12px 16px;
+  @media (max-width: 700px) {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    padding: 6px 8px;
+  }
 `
 export const Wordmark = styled.span`
   display: inline-flex;
@@ -66,11 +71,47 @@ export const Wordmark = styled.span`
     background: #fff;
     color: ${INK};
   }
+  @media (max-width: 700px) {
+    font-size: 16px;
+    span {
+      padding: 1px 6px;
+    }
+  }
 `
 export const MastheadLinks = styled.div`
   display: flex;
   gap: 20px;
   font-size: 14px;
+  @media (max-width: 700px) {
+    display: none;
+  }
+`
+export const MobileActions = styled.div<{ $end?: boolean }>`
+  display: none;
+  @media (max-width: 700px) {
+    display: flex;
+    justify-content: ${({ $end }) => ($end ? 'flex-end' : 'flex-start')};
+  }
+`
+export const IconButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
 `
 export const Nav = styled.nav`
   border-bottom: 1px solid ${RULE};
@@ -95,11 +136,53 @@ export const Nav = styled.nav`
   li a[aria-current='page'] {
     border-bottom-color: ${ACCENT};
   }
+  @media (max-width: 700px) {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    ul {
+      margin: 0;
+      padding: 0 8px;
+      gap: 0;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    }
+    ul::-webkit-scrollbar {
+      display: none;
+    }
+    li {
+      scroll-snap-align: start;
+    }
+    li:last-child {
+      padding-right: 28px;
+    }
+    li a {
+      padding: 12px 10px;
+      font-size: 14px;
+    }
+  }
 `
 export const Container = styled.main`
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 16px 48px;
+  @media (max-width: 700px) {
+    padding: 0 12px 32px;
+  }
+`
+// Top ad: 728x90 leaderboard from tablet width up, 300x250 below.
+export const DesktopOnly = styled.div`
+  @media (max-width: 599px) {
+    display: none;
+  }
+`
+export const MobileOnly = styled.div`
+  display: none;
+  @media (max-width: 599px) {
+    display: block;
+  }
 `
 export const AdSlot = styled.aside<{ $center?: boolean }>`
   display: flex;
@@ -133,6 +216,10 @@ export const SectionTitle = styled.h2`
   padding-top: 8px;
   border-top: 3px solid ${INK};
   font-size: 20px;
+  @media (max-width: 700px) {
+    margin: 20px 0 10px;
+    font-size: 18px;
+  }
 `
 export const LeadStory = styled.article`
   display: grid;
@@ -147,6 +234,11 @@ export const LeadStory = styled.article`
     margin: 0 0 8px;
     font-size: 32px;
     line-height: 1.15;
+  }
+  @media (max-width: 700px) {
+    h1 {
+      font-size: 24px;
+    }
   }
   p {
     margin: 0 0 8px;
@@ -178,6 +270,9 @@ export const CardGrid = styled.div<{ $columns?: number }>`
   display: grid;
   grid-template-columns: repeat(${({ $columns }) => $columns ?? 2}, minmax(0, 1fr));
   gap: 16px;
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(${({ $columns }) => Math.min($columns ?? 2, 2)}, minmax(0, 1fr));
+  }
   @media (max-width: 700px) {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -144,6 +144,13 @@ const PublisherPreviewPage: React.FC = () => {
     <Styled.Page>
       <Styled.Masthead>
         <Styled.MastheadInner>
+          <Styled.MobileActions>
+            <Styled.IconButton type='button' aria-label='Menu'>
+              <svg viewBox='0 0 24 24' aria-hidden='true'>
+                <path d='M4 6h16M4 12h16M4 18h16' />
+              </svg>
+            </Styled.IconButton>
+          </Styled.MobileActions>
           <Styled.Wordmark aria-label='Daily News'>
             <span>DAILY</span>
             <span>NEWS</span>
@@ -153,6 +160,14 @@ const PublisherPreviewPage: React.FC = () => {
             <span>Notifications</span>
             <span>Search</span>
           </Styled.MastheadLinks>
+          <Styled.MobileActions $end>
+            <Styled.IconButton type='button' aria-label='Search'>
+              <svg viewBox='0 0 24 24' aria-hidden='true'>
+                <circle cx='11' cy='11' r='6.5' />
+                <path d='M16 16l4.5 4.5' />
+              </svg>
+            </Styled.IconButton>
+          </Styled.MobileActions>
         </Styled.MastheadInner>
       </Styled.Masthead>
       <Styled.Nav aria-label='Sections'>
@@ -167,13 +182,12 @@ const PublisherPreviewPage: React.FC = () => {
         </ul>
       </Styled.Nav>
       <Styled.Container>
-        <Styled.AdSlot role='complementary' aria-label='Advertisement'>
-          <img
-            src='/Images/top-ad.png'
-            alt='Advertisement'
-            style={{ display: 'block', width: '100%', height: 'auto' }}
-          />
-        </Styled.AdSlot>
+        <Styled.DesktopOnly>
+          <Ad size='728x90' center />
+        </Styled.DesktopOnly>
+        <Styled.MobileOnly>
+          <Ad size='300x250' center />
+        </Styled.MobileOnly>
         <Styled.Grid>
           <div>
             <Styled.LeadStory>
